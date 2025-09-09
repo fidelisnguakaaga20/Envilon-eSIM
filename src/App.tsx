@@ -1,0 +1,67 @@
+import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
+import BackgroundLayout from "./layouts/BackgroundLayout";
+import Home from "./pages/home";
+import SignUp from "./pages/signup";
+import Login from "./pages/login";
+import ForgotPassword from "./pages/forgot-password";
+import CreatePassword from "./pages/create-password";
+import VerifyOTP from "./pages/verify-otp";
+import Success from "./pages/success";
+import OverviewPage from "./pages/profile/[userId]/overview";
+import OrdersPage from "./pages/profile/[userId]/order-history";
+import DevicesPage from "./pages/profile/[userId]/devices";
+import SettingsPage from "./pages/profile/[userId]/settings";
+import SecurityPage from "./pages/profile/[userId]/security";
+import ProfileLayout from "./layouts/ProfileLayout";
+import Notification from "./pages/profile/[userId]/notification";
+
+const AppLayout = () => (
+  <BackgroundLayout>
+    <Outlet />
+  </BackgroundLayout>
+);
+
+const PlainLayout = () => <Outlet />;
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <AppLayout />,
+    children: [
+      { index: true, element: <Home /> }
+    ]
+  },
+  {
+    path: "/",
+    element: <PlainLayout />,
+    children: [
+      { path: "signup", element: <SignUp /> },
+      { path: "login", element: <Login /> },
+      { path: "forgot-password", element: <ForgotPassword /> },
+      { path: "verify-otp", element: <VerifyOTP /> },
+      { path: "create-password", element: <CreatePassword /> },
+      { path: "success", element: <Success /> },
+
+      // Profile routes with nested children
+      {
+        path: "profile/:userId",
+        element: <ProfileLayout />,
+        children: [
+          { index: true, element: <OverviewPage /> }, // default
+          { path: "overview", element: <OverviewPage /> },
+          { path: "order-history", element: <OrdersPage /> },
+          { path: "devices", element: <DevicesPage /> },
+          { path: "setting", element: <SettingsPage /> },
+          { path: "security", element: <SecurityPage /> },
+          { path: "notification", element: <Notification /> }
+        ]
+      }
+    ]
+  }
+]);
+
+function App() {
+  return <RouterProvider router={router} />;
+}
+
+export default App;

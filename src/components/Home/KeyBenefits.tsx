@@ -44,7 +44,7 @@ const KeyBenefits = () => {
   return (
     <Container className="py-14 md:py-22 px-4">
         <div className="flex flex-col items-center gap-2">
-          <Title className="text-2xl md:text-4xl font-semibold">
+          <Title className="text-xl md:text-3xl font-semibold">
             Key Benefits
           </Title>
 

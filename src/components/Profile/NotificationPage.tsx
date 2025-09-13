@@ -161,6 +161,7 @@ const NotificationPage = () => {
               Select All
             </p>
           </div>
+
 {/* {`p-4 lg:p-6 border transition-colors cursor-pointer ${selectedNotifications.includes(notification.id)
                       ? 'bg-blue-50 border-blue-200'
                       : 'bg-white dark:bg-transparent border-[#E4E4E7] dark:border-[#BFD2D9] hover:bg-gray-50'

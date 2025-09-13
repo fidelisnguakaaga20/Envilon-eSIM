@@ -14,6 +14,7 @@ import SettingsPage from "./pages/profile/[userId]/settings";
 import SecurityPage from "./pages/profile/[userId]/security";
 import ProfileLayout from "./layouts/ProfileLayout";
 import Notification from "./pages/profile/[userId]/notification";
+import About from "./pages/about";
 
 const AppLayout = () => (
   <BackgroundLayout>
@@ -28,7 +29,8 @@ const router = createBrowserRouter([
     path: "/",
     element: <AppLayout />,
     children: [
-      { index: true, element: <Home /> }
+      { index: true, element: <Home /> },
+      { path: "about", element: <About /> }
     ]
   },
   {

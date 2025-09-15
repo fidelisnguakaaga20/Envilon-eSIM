@@ -15,6 +15,9 @@ import Facebook from './Facebook.svg'
 import Apple from './Apple.svg'
 import overlay from './overlay.svg'
 import Notification from './Notification.svg'
+import PartnerHero from './PartnerHero.webp'
+import Partnership from './Partnership.webp'
+import Connections from './Connection.webp'
 
 export {
   logo2,
@@ -34,4 +37,7 @@ export {
   Apple,
   overlay,
   Notification,
+  PartnerHero,
+  Connections,
+  Partnership,
 }

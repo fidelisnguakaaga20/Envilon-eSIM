@@ -3,7 +3,7 @@ import Container from '../../layouts/Container'
 import { SubTitle, Title } from '../ui/text'
 import Phone from '../icon/Phone'
 import { Plan } from '../../assets'
-import { CheckCircle2 } from 'lucide-react'
+import CheckCircle from '../icon/CheckCircles'
 
 const WhatIsEsim = () => {
   return (
@@ -14,7 +14,7 @@ const WhatIsEsim = () => {
             What is an eSIM
           </Title>
 
-          <SubTitle className="text-base lg:text-lg max-w-[1000px]">
+          <SubTitle className="text-[#033043B2] dark:text-[#E8E2D9] text-base lg:text-lg max-w-[1000px]">
             An eSIM (embedded SIM) is a digital version of a physical SIM card built directly into your smartphone or device.
             Instead of swapping out SIM card when you travel, an eSIM lets you 	download and activate mobile data plans remotely with no physical 	handling, shipping, or store visits required.
           </SubTitle>
@@ -87,7 +87,7 @@ function Feature({ title, desc }: { title: string; desc: string }) {
   return (
     <li className="flex items-center gap-3">
       <span className="mt-0.5 text-primary">
-        <CheckCircle2 className="h-5 w-5 text-[#23B26F]" />
+        <CheckCircle className="h-5 w-5 text-[#23B26F]" />
       </span>
       <div>
         <p className="font-semibold text-[#033043] dark:text-white text-lg lg:text-xl">{title}</p>

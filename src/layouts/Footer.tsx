@@ -14,6 +14,7 @@ import { FaInstagram, FaFacebookF, FaXTwitter } from 'react-icons/fa6'
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from '../components/ui/accordion'
+import { SubText } from '../components/ui/text'
 
 const footerLinks = {
   country: [
@@ -40,7 +41,13 @@ const footerLinks = {
     { label: 'support@envilon.com', href: 'mailto:support@envilon.com', icon: <FiMail /> },
     { label: '+123-456-7890', href: 'tel:+1234567890', icon: <FiPhone /> },
   ],
-}
+};
+
+const privacyData =[
+  {label: 'Privacy Policy', href: '/privacy-policy'},
+  {label: 'Terms of Service', href: '/terms-of-service'},
+  {label: 'Cookie Policy', href: '/cookie-policy'},
+];
 
 const FooterColumn = ({ title, links }: { title: string; links: { label: string; href: string }[] }) => (
   <div>
@@ -163,6 +170,20 @@ const Footer = () => {
               <FooterContactColumn title="Contact Us" contacts={footerLinks.contact} />
               <AppDownloadButtons />
             </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col md:flex-row justify-between items-center gap-y-3 py-6">
+          <SubText className="text-white/70 text-sm font-normal">
+            Copyright &copy; {new Date().getFullYear()} EnviloneSIM. All rights reserved.
+          </SubText>
+
+          <div className="flex gap-2">
+            {privacyData.map((link) => (
+              <Link key={link.label} to={link.href} className="hover:text-[#E27E36] text-sm">
+                {link.label}
+              </Link>
+            ))}
           </div>
         </div>
       </Container>

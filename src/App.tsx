@@ -17,6 +17,9 @@ import Notification from "./pages/profile/[userId]/notification";
 import About from "./pages/about";
 import Contact from "./pages/contact";
 import Partnership from "./pages/partnership";
+import PrivacyPolicy from "./pages/privacy-policy";
+import TermsOfService from "./pages/terms-of-service";
+import CookiePolicy from "./pages/cookie-policy";
 
 const AppLayout = () => (
   <BackgroundLayout>
@@ -35,6 +38,9 @@ const router = createBrowserRouter([
       { path: "about", element: <About /> },
       { path: "contact", element: <Contact /> },
       { path: "partnership", element: <Partnership /> },
+      { path: "privacy-policy", element: <PrivacyPolicy /> },
+      { path: "terms-of-service", element: <TermsOfService /> },
+      { path: "cookie-policy", element: <CookiePolicy /> },
     ]
   },
   {

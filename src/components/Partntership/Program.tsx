@@ -4,7 +4,7 @@ import Container from '../../layouts/Container';
 import Global from '../icon/Global';
 import Profile from '../icon/Profile';
 import Chart from '../icon/Chart';
-import Dollar from '../icon/dollar';
+import Dollar from '../icon/Dollar';
 import Trend from '../icon/Trend';
 import { Partnership } from '../../assets';
 import { Button } from '../ui/button';

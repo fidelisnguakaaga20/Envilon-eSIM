@@ -32,7 +32,6 @@ const footerLinks = {
     { label: 'Business', href: '/business' },
   ],
   support: [
-    { label: 'FAQ', href: 'faq' },
     { label: 'About', href: '/about' },
     { label: 'Device Compatibility', href: '/device-compatibility' },
     { label: 'Help Center', href: '/help-center' },

@@ -20,6 +20,7 @@ import Partnership from "./pages/partnership";
 import PrivacyPolicy from "./pages/privacy-policy";
 import TermsOfService from "./pages/terms-of-service";
 import CookiePolicy from "./pages/cookie-policy";
+import DeviceCompatibility from "./pages/device-compatibility";
 
 const AppLayout = () => (
   <BackgroundLayout>
@@ -41,6 +42,7 @@ const router = createBrowserRouter([
       { path: "privacy-policy", element: <PrivacyPolicy /> },
       { path: "terms-of-service", element: <TermsOfService /> },
       { path: "cookie-policy", element: <CookiePolicy /> },
+      { path: "device-compatibility", element: <DeviceCompatibility /> },
     ]
   },
   {

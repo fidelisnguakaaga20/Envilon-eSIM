@@ -2,7 +2,7 @@ import React from 'react'
 import Container from '../../layouts/Container'
 import { SubText, SubTitle, Title } from '../ui/text'
 import { Link } from 'react-router-dom'
-import { destinationData } from '../../datas'
+import { destinationData } from '../../data'
 
 const TravelingNext = () => {
   return (

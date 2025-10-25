@@ -21,6 +21,8 @@ import PrivacyPolicy from "./pages/privacy-policy";
 import TermsOfService from "./pages/terms-of-service";
 import CookiePolicy from "./pages/cookie-policy";
 import DeviceCompatibility from "./pages/device-compatibility";
+import HelpCenter from "./pages/help-center";
+import ArticlePage from "./pages/help-center/ArticlePage";
 
 const AppLayout = () => (
   <BackgroundLayout>
@@ -43,6 +45,9 @@ const router = createBrowserRouter([
       { path: "terms-of-service", element: <TermsOfService /> },
       { path: "cookie-policy", element: <CookiePolicy /> },
       { path: "device-compatibility", element: <DeviceCompatibility /> },
+      { path: "help-center", element: <HelpCenter /> },
+      { path: "help-center/articles/:id", element: <ArticlePage /> },
+      { path: "help-center/category/:categoryId", element: <ArticlePage /> },
     ]
   },
   {

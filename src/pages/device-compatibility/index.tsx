@@ -7,7 +7,7 @@ import DeviceSearchBar from '../../components/Device/DeviceSearchBar';
 import { SubText, SubTitle } from '../../components/ui/text';
 import Container from '../../layouts/Container';
 import { DEVICES, TYPES, type DeviceItem, type DeviceType } from '../../hooks/devices';
-import Faqs from '../../components/Device/faqs';
+import Faqs from '../../components/Device/Faqs';
 
 function normalize(s: string) {
   return s

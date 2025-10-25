@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import HeroBg from '../../assets/HeroBg.jpg'
-import { destinationData } from '../../datas'
+import { destinationData } from '../../data'
 import { IoClose, IoSearch } from "react-icons/io5";
 import Container from '../../layouts/Container'
 import Location from '../icon/Location';

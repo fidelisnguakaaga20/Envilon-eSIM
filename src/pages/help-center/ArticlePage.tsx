@@ -73,7 +73,7 @@ const ArticlePage: React.FC = () => {
                   <AccordionItem
                     key={index}
                     value={`item-${index}`}
-                    className="rounded-xl border border-primary/10 bg-white/85 shadow-card backdrop-blur"
+                    className="rounded-xl border border-gray-300 shadow-card backdrop-blur"
                   >
                     <AccordionTrigger className="px-4 py-3 text-lg font-semibold text-[#033043] dark:text-white hover:no-underline">
                       <Link to={`/help-center/articles/${item.id}`} className="text-lg font-semibold text-[#033043] dark:text-white">

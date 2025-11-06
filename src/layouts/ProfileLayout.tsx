@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import ProfileNavbar from './ProfileNavbar'
 import { Outlet, useLocation, useNavigate, useParams } from 'react-router-dom'
 import Phone from '../components/icon/Phone'
+import ScrollToTop from '../components/ScrollToTop'
 
 const ProfileLayout = () => {
   const navigate = useNavigate();
@@ -20,6 +21,8 @@ const ProfileLayout = () => {
 
   return (
     <div>
+      <ScrollToTop />
+      
       <ProfileNavbar
       />
 

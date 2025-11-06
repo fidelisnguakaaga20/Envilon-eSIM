@@ -23,14 +23,24 @@ import CookiePolicy from "./pages/cookie-policy";
 import DeviceCompatibility from "./pages/device-compatibility";
 import HelpCenter from "./pages/help-center";
 import ArticlePage from "./pages/help-center/ArticlePage";
+import Destination from "./pages/destination";
+import Destinations from "./pages/destination/Destinations";
+import ScrollToTop from "./components/ScrollToTop";
+import Business from "./pages/business";
 
 const AppLayout = () => (
   <BackgroundLayout>
+    <ScrollToTop />
     <Outlet />
   </BackgroundLayout>
 );
 
-const PlainLayout = () => <Outlet />;
+const PlainLayout = () => (
+  <>
+    <ScrollToTop />
+    <Outlet />
+  </>
+);
 
 const router = createBrowserRouter([
   {
@@ -38,13 +48,16 @@ const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { index: true, element: <Home /> },
+      { path: "destination", element: <Destination /> },
+      { path: "/destination/:slug", element: <Destinations /> },
       { path: "about", element: <About /> },
-      { path: "contact", element: <Contact /> },
       { path: "partnership", element: <Partnership /> },
+      { path: "contact", element: <Contact /> },
       { path: "privacy-policy", element: <PrivacyPolicy /> },
       { path: "terms-of-service", element: <TermsOfService /> },
       { path: "cookie-policy", element: <CookiePolicy /> },
       { path: "device-compatibility", element: <DeviceCompatibility /> },
+      { path: "business", element: <Business /> },
       { path: "help-center", element: <HelpCenter /> },
       { path: "help-center/articles/:id", element: <ArticlePage /> },
       { path: "help-center/category/:categoryId", element: <ArticlePage /> },

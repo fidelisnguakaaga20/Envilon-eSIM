@@ -2986,7 +2986,7 @@ export const DEVICES: DeviceItem[] = [
     id: id("Amazfit","Nexo",""), 
     brand:"Amazfit", 
     family:"Nexo", 
-    model:"", 
+    model:"Nexo", 
     year:2022, 
     type:"watch", 
     esim:true 
@@ -3044,3 +3044,4 @@ export const TYPES: { value: DeviceType; label: string }[] = [
   { value: "tablet", label: "Tablet" },
   { value: "watch", label: "Watch" },
 ];
+navigator

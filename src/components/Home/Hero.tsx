@@ -28,7 +28,7 @@ const heroData = [
 ];
 
 const Hero = () => {
-  const [showSearchModal, setShowSearchModal] = useState(false)
+  // const [showSearchModal, setShowSearchModal] = useState(false)
   const [searchText, setSearchText] = useState('');
   
   return (
@@ -38,7 +38,7 @@ const Hero = () => {
       </div>
 
       <div className="absolute inset-0 px-5 lg:px-14 bg-black/40 text-white">
-        <Container className="flex flex-col lg:flex-row items-center justify-center gap-10 py-8 lg:py-28">
+        <Container className="flex flex-col lg:flex-row items-center justify-center gap-10 py-8 lg:py-[10%]">
           <div className="">
             <div className="flex flex-col gap-2">
               <p className="text-[45px] md:text-[56px] font-bold text-white leading-tight">

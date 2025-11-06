@@ -111,7 +111,7 @@ export function ReceiptModal({ isOpen, onClose, order }: ReceiptModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="w-full h-full max-h-[95vh] overflow-y-auto scrollbar-none sm:max-w-[425px] sm:h-auto sm:max-h-[90vh] lg:max-w-[600px] bg-white dark:bg-[#141B24]">
+      <DialogContent className="w-full h-full max-h-[85vh] overflow-y-auto scrollbar-none sm:max-w-[425px] sm:h-auto sm:max-h-[90vh] lg:max-w-[600px] bg-white dark:bg-[#141B24]">
         <DialogHeader className="">
           <DialogTitle className="text-xl font-medium mb-1">
             Receipt

@@ -26,7 +26,7 @@ const footerLinks = {
   ],
   quickLinks: [
     { label: 'Home ', href: '/' },
-    { label: 'Destinations', href: '/destinations' },
+    { label: 'Destinations', href: '/destination' },
     { label: 'Partnership', href: '/partnership' },
     { label: 'Contact', href: '/contact' },
     { label: 'Business', href: '/business' },

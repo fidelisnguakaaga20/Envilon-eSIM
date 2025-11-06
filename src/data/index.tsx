@@ -34,6 +34,12 @@ export const destinationData = [
 // Help Center
 import type { HelpCategory } from '../components/HelpCenter/HelpCategory';
 import type { PopularTopic } from '../components/HelpCenter/PopularTopic';
+import ArrowsSwap from '../components/icon/ArrowsSwap';
+import Done from '../components/icon/Done';
+import Download from '../components/icon/Download';
+import Global from '../components/icon/Global';
+import Phone from '../components/icon/Phone';
+import Wifi from '../components/icon/Wifi';
 
 export const popularTopics: PopularTopic[] = [
   {
@@ -1169,5 +1175,66 @@ export const helpCategories: HelpCategory[] = [
         ),
       },
     ],
+  },
+];
+
+// Destination
+export const activationSteps = [
+  {
+    title: "Choose Your Plan",
+    description:
+      "Select your eSIM data plan perfect and plan for your needs",
+    icon: Download,
+  },
+  {
+    title: "Install eSIM",
+    description:
+      "Scan the QR code to install your eSIM plan instantly.",
+    icon: Phone,
+  },
+  {
+    title: "Stay Connected",
+    description:
+      "Browse, message and make calls over high-speed Internet worldwide.",
+    icon: Wifi,
+  },
+];
+
+export const features = [
+  {
+    title: "Instant Activation",
+    description:
+      "No waiting. After purchase, your eSIM is activated immediately.",
+    icon: Done,
+  },
+  {
+    title: "Local & Global Coverage",
+    description:
+      "Offenes your eSIM to our official local providers worldwide.",
+    icon: Global,
+  },
+  {
+    title: "You only Pay for Data You Use",
+    description:
+      "No daily charges. Get the right plan to meet your exact needs.",
+    icon: Phone,
+  },
+  {
+    title: "Data Only Plans",
+    description:
+      "eSIMs provide data-only plans to use on your device.",
+    icon: ArrowsSwap,
+  },
+  {
+    title: "Device Compatibility",
+    description:
+      "eSIM compatible with Apple iPhone 13 and newer devices.",
+    icon: Phone,
+  },
+  {
+    title: "One-Time Use",
+    description:
+      "You can only try one eSIM on the device or switch networks.",
+    icon: Global,
   },
 ];

@@ -38,7 +38,7 @@ const faqData = [
 
 const Partnership = () => {
   return (
-    <div>
+    <div className="min-h-screen">
       <Hero />
       <Connection />
       <Program />

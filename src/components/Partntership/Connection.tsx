@@ -6,7 +6,7 @@ import CheckCircle from '../icon/CheckCircles'
 
 const Connection = () => {
   return (
-    <Container className="py-14 md:py-22 px-4 lg:px-6">
+    <Container className="py-14 md:pt-24 lg:pt-32 px-4 lg:px-6">
       <div className="max-w-4xl mx-auto">
         <div className="flex flex-col items-center text-center gap-4 mb-10">
           <SubTitle className="text-xl md:text-2xl font-bold text-[#033043] dark:text-white">

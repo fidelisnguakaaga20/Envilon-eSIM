@@ -35,7 +35,7 @@ const Mission = () => {
   ];
   return (
     <div className="py-14 md:py-22 bg-white dark:bg-[#141B24]">
-      <Container className="px-4 lg:px-6 grid gap-10 md:grid-cols-2 md:gap-12 items-start">
+      <Container className="px-4 lg:px-6 py-0 grid gap-10 md:grid-cols-2 md:gap-12 items-start">
         <div className="space-y-5 lg:max-w-lg">
           <div className="space-y-4">
             <div>
@@ -79,17 +79,17 @@ const Mission = () => {
             {missionData.map((item, index) => (
               <div key={index} className="flex flex-row items-center gap-3 bg-[#F5EBE5] dark:bg-[#568B8F4D] p-3">
                 <div className="bg-[#16546933] dark:bg-[#16546933] p-2 rounded-full">
-                <item.icon className="w-8 h-8 text-[#144E5A] dark:text-[#7EC7CE]" />
-              </div>
+                  <item.icon className="w-8 h-8 text-[#144E5A] dark:text-[#7EC7CE]" />
+                </div>
 
                 <div>
                   <Title className="text-base md:text-xl font-semibold">
-                  {item.name}
-                </Title>
+                    {item.name}
+                  </Title>
 
-                <SubText className="text-[#033043B2] dark:text-[#E8E2D9] text-sm md:text-base text-center">
-                  {item.description}
-                </SubText>
+                  <SubText className="text-[#033043B2] dark:text-[#E8E2D9] text-sm md:text-base text-center">
+                    {item.description}
+                  </SubText>
                 </div>
               </div>
             ))}

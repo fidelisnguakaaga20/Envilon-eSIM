@@ -5,6 +5,7 @@ import Global from '../icon/Global';
 import Support from '../icon/Support';
 import Setup from '../icon/Setup';
 import { Button } from '../ui/button';
+import { useNavigate } from 'react-router-dom';
 
 const connectData = [
   {
@@ -25,6 +26,8 @@ const connectData = [
 ];
 
 const Connect = () => {
+  const navigate = useNavigate();
+
   return (
     <Container className="pt-14 md:pt-22 pb-10 px-4 lg:px-6">
       <div className="max-w-4xl mx-auto">
@@ -60,7 +63,8 @@ const Connect = () => {
           </div>
 
           <div className="mt-4">
-            <Button className="bg-[#EB9653] text-sm rounded-sm text-white hover:bg-transparent hover:border hover:border-[#E27E36] hover:text-[#EB9653] px-4 md:px-8">
+            <Button onClick={() => navigate("/destination")}
+            className="bg-[#EB9653] text-sm rounded-sm text-white hover:bg-transparent hover:border hover:border-[#E27E36] hover:text-[#EB9653] px-4 md:px-8">
               View all Plan
             </Button>
           </div>

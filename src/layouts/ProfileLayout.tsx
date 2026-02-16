@@ -3,6 +3,13 @@ import ProfileNavbar from './ProfileNavbar'
 import { Outlet, useLocation, useNavigate, useParams } from 'react-router-dom'
 import Phone from '../components/icon/Phone'
 import ScrollToTop from '../components/ScrollToTop'
+import { useT } from '../i18n/useT'
+import { BsFillWalletFill } from "react-icons/bs";
+import Chart from '../components/icon/Chart'
+import Settings from '../components/icon/Settings'
+import Notification from '../components/icon/Notification'
+import Support from '../components/icon/Support'
+import { CgLogOut } from "react-icons/cg";
 
 const ProfileLayout = () => {
   const navigate = useNavigate();
@@ -22,7 +29,7 @@ const ProfileLayout = () => {
   return (
     <div>
       <ScrollToTop />
-      
+
       <ProfileNavbar
       />
 
@@ -52,41 +59,43 @@ const Sidebar = () => {
   const location = useLocation();
   const { userId } = useParams<{ userId: string }>();
 
+  const { t } = useT();
+
   const items = [
     {
       id: 0,
-      label: "Overview",
-      icon: Phone,
+      label: t("profile.sidebar.overview"),
+      icon: Chart,
       link: `/profile/${userId}/overview`,
     },
     {
       id: 1,
-      label: "Order & History",
-      icon: Phone,
+      label: t("profile.sidebar.orderHistory"),
+      icon: BsFillWalletFill,
       link: `/profile/${userId}/order-history`,
     },
     {
       id: 2,
-      label: "My Devices",
+      label: t("profile.sidebar.myDevices"),
       icon: Phone,
       link: `/profile/${userId}/devices`,
     },
     {
       id: 3,
-      label: "Settings",
-      icon: Phone,
+      label: t("profile.sidebar.settings"),
+      icon: Settings,
       link: `/profile/${userId}/setting`,
     },
     {
       id: 4,
-      label: "Security",
-      icon: Phone,
+      label: t("profile.sidebar.security"),
+      icon: Support,
       link: `/profile/${userId}/security`,
     },
     {
       id: 5,
-      label: "Notification",
-      icon: Phone,
+      label: t("profile.sidebar.notification"),
+      icon: Notification,
       link: `/profile/${userId}/notification`,
     },
   ];
@@ -94,15 +103,28 @@ const Sidebar = () => {
   return (
     <div className="bg-[#9CC5CA1A] dark:bg-[#1C3440] lg:w-60 h-screen flex flex-col justify-between">
       <ul className="">
-        {items.map((item, index) => {
-          console.log({ index });
+        {items.map((item) => {
+          const isActive = location.pathname === item.link;
           return (
-            <li key={index} onClick={() => navigate(item.link)}
-              className={`flex items-center gap-3 px-7 py-6 cursor-pointer transition-colors 
-              ${location.pathname === item.link ? 'bg-[#144E5A] text-white' : 'text-gray-800 dark:text-[#B3A898]'}`}>
-              <div className="flex items-center justify-center gap-3 transition-colors">
-                <item.icon className="w-10 h-10 text-[#144E5A] dark:text-[#7EC7CE]" />
-                <p className="dark:text-[#B3A898] text-base font-semibold">
+            <li
+              key={item.id}
+              onClick={() => navigate(item.link)}
+              className={`flex items-center gap-3 px-7 py-6 cursor-pointer transition-colors
+        ${isActive ? "bg-[#144E5A] text-white" : "text-[#144E5A] dark:text-[#7EC7CE]"}
+      `}
+            >
+              <div className="flex items-center gap-3">
+                {/* ✅ icon uses same active condition */}
+                <item.icon
+                  className={`w-6 h-6 transition-colors ${isActive ? "text-white" : "text-[#144E5A] dark:text-[#7EC7CE]"
+                    }`}
+                />
+
+                {/* ✅ text uses same active condition */}
+                <p
+                  className={`text-base font-semibold transition-colors ${isActive ? "text-white" : "text-[#144E5A] dark:text-[#7EC7CE]"
+                    }`}
+                >
                   {item.label}
                 </p>
               </div>
@@ -113,13 +135,15 @@ const Sidebar = () => {
 
       {/* Log Out Button */}
       <div className="p-8 border-t border-gray-200 flex justify-end">
-        <button 
-        onClick={() => {
+        <button
+          onClick={() => {
             localStorage.removeItem('userId'); // clear session
             navigate('/'); // go back to login
           }}
-        className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-white bg-orange-500 hover:bg-orange-600 transition-colors">
-          <span className="text-lg">🚪</span>
+          className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-white bg-orange-500 hover:bg-orange-600 transition-colors">
+          <span>
+            <CgLogOut className="w-5 h-5" />
+          </span>
           Log Out
         </button>
       </div>
@@ -134,35 +158,37 @@ const BottomNav = () => {
   const userId = params.userId ?? '';
   const location = useLocation();
 
+  const { t } = useT();
+
   const items = [
-   {
+    {
       id: 0,
-      label: "Overview",
-      icon: Phone,
+      label: t("profile.sidebar.overview"),
+      icon: Chart,
       link: `/profile/${userId}/overview`,
     },
     {
       id: 1,
-      label: "Order & History",
-      icon: Phone,
+      label: t("profile.sidebar.orderHistory"),
+      icon: BsFillWalletFill,
       link: `/profile/${userId}/order-history`,
     },
     {
       id: 2,
-      label: "My Devices",
+      label: t("profile.sidebar.myDevices"),
       icon: Phone,
       link: `/profile/${userId}/devices`,
     },
     {
       id: 3,
-      label: "Settings",
-      icon: Phone,
+      label: t("profile.sidebar.settings"),
+      icon: Settings,
       link: `/profile/${userId}/setting`,
     },
     {
       id: 4,
-      label: "Security",
-      icon: Phone,
+      label: t("profile.sidebar.security"),
+      icon: Support,
       link: `/profile/${userId}/security`,
     },
   ];
@@ -174,8 +200,8 @@ const BottomNav = () => {
           key={item.id}
           onClick={() => navigate(item.link)}
           className={`flex flex-col items-center text-xs ${location.pathname === item.link
-              ? 'text-orange-500'
-              : 'text-gray-600 dark:text-gray-300'
+            ? 'text-orange-500'
+            : 'text-gray-600 dark:text-gray-300'
             }`}
         >
           <item.icon className="w-5 h-5" />

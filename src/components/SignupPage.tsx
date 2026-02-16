@@ -36,11 +36,11 @@ const SignUpPage = () => {
         </div>
 
         <div>
-          <SubText className="text-black dark:text-white text-sm mb-2">
+          <SubText className="text-[#033043] dark:text-white text-sm mb-2">
             LET'S GET YOU STARTED
           </SubText>
 
-          <SubTitle className="text-black dark:text-white text-2xl font-semibold">
+          <SubTitle className="text-[#033043] dark:text-white text-2xl font-semibold">
             Create an Account
           </SubTitle>
         </div>
@@ -120,7 +120,7 @@ const SignUpPage = () => {
                   id="terms"
                   className="mr-2 w-4 h-4 text-[#033043] focus:ring-[#033043] border-gray-300 rounded"
                 />
-                <label htmlFor="terms" className="text-sm text-gray-700 dark:text-gray-300">
+                <label htmlFor="terms" className="text-sm text-[#033043] dark:text-white">
                   I agree to the <span className="underline cursor-pointer">Terms & Conditions</span>
                 </label>
               </div>
@@ -157,7 +157,7 @@ const SignUpPage = () => {
           )}
         </Formik>
 
-        <div className="text-center text-sm text-[#212121] dark:text-white mt-4">
+        <div className="text-center text-sm text-[#033043] dark:text-white mt-4">
           Already have an account?{" "}
           <Link to="/login" className="text-[#7EC7CE] hover:underline">
             Log in

@@ -71,11 +71,11 @@ const VerifyOtp = () => {
 
         {/* Title */}
         <div>
-          <SubTitle className="text-black dark:text-white text-2xl font-semibold mb-2">
+          <SubTitle className="text-[#033043] dark:text-white text-2xl font-semibold mb-2">
             Enter Verification Code
           </SubTitle>
 
-          <SubText className="text-black dark:text-white text-sm">
+          <SubText className="text-[#033043B2] dark:text-[#E8E2D9] text-sm">
             Please enter the 4-digit OTP sent to your email.
           </SubText>
         </div>
@@ -104,7 +104,7 @@ const VerifyOtp = () => {
         {/* Timer and Resend */}
         <div className="flex flex-col text-sm gap-2">
           <p className="text-[#28A745]">{`${timer} secs`}</p>
-          <p className="text-gray-600 dark:text-white">
+          <p className="text-[#033043] dark:text-white">
             Didn’t get the code?{" "}
             <button
               disabled={!resendAvailable}

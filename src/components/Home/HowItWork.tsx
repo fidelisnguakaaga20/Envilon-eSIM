@@ -6,7 +6,6 @@ import { Connected, InstallEsim, Plan } from '../../assets';
 import Download from '../icon/Download';
 import Phone from '../icon/Phone';
 import Wifi from '../icon/Wifi';
-import { Button } from '../ui/button';
 
 const HowItWork = () => {
   const navigate = useNavigate();
@@ -19,7 +18,7 @@ const HowItWork = () => {
       imageSrc: Plan,
       icon: Download,
       buttonText: "Learn More",
-      buttonAction: () => navigate('/'),
+      buttonAction: () => navigate('/destination'),
       lightBg: "#E4E4E7",
       darkBg: "#2D465380",
       reverse: false,
@@ -31,7 +30,7 @@ const HowItWork = () => {
       imageSrc: InstallEsim,
       icon: Phone,
       buttonText: "Learn More",
-      buttonAction: () => navigate('/'),
+      buttonAction: () => navigate('/destination'),
       lightBg: "#7EC7CE",
       darkBg: "#2D465380",
       reverse: true,
@@ -43,7 +42,7 @@ const HowItWork = () => {
       imageSrc: Connected,
       icon: Wifi,
       buttonText: "Learn More",
-      buttonAction: () => navigate('/'),
+      buttonAction: () => navigate('/destination'),
       lightBg: "#7EC7CE",
       darkBg: "#2D465380",
       reverse: false,
@@ -52,18 +51,18 @@ const HowItWork = () => {
 
   return (
     <div className="py-14 md:py-22 bg-gradient-to-b from-[#E9E3D54D] to-[#ffffff] dark:from-[#2D3748] dark:to-[#141B24]">
-      <Container className="px-4">
+      <Container className="px-4 py-0">
         <div className="flex flex-col items-center text-center gap-4 mb-10">
           <button className="py-2 px-8 bg-[#2D4653] text-[#7EC7CE] rounded-full">
             How It Works
           </button>
 
-          <Title className="text-2xl md:text-4xl font-semibold">
+          <Title className="text-2xl md:text-4xl font-semibold text-[#033043] dark:text-white">
             Get connected in
             <span className="text-[#7EC7CE]"> 3 simple steps</span>
           </Title>
 
-          <SubTitle className="text-base lg:text-lg">
+          <SubTitle className="text-base lg:text-lg text-[#033043B2] dark:text-[#E8E2D9]">
             No physical SIM cards, no roaming fees, no complicated setup process.
           </SubTitle>
         </div>
@@ -110,9 +109,9 @@ const HowItWork = () => {
                   {feature.description}
                 </SubText>
 
-                <Button onClick={feature.buttonAction} className="bg-[#EB9653] text-sm rounded-sm text-black dark:text-white hover:bg-transparent hover:border hover:border-[#E27E36] hoverEffect w-[40%]">
+                <button onClick={feature.buttonAction} className="w-[60%] lg:w-[40%] bg-[#E27E36] text-white text-sm uppercase tracking-wider py-3 px-4 lg:px-7 rounded-sm transition-all duration-300 transform hover:scale-105 hover:bg-[#c45e15]">
                   {feature.buttonText}
-                </Button>
+                </button>
               </div>
             </div>
           ))}

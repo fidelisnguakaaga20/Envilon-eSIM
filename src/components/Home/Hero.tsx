@@ -1,12 +1,14 @@
-import React, { useState } from 'react'
+import React from 'react'
 import HeroBg from '../../assets/HeroBg.jpg'
-import { destinationData } from '../../data'
-import { IoClose, IoSearch } from "react-icons/io5";
 import Container from '../../layouts/Container'
 import Location from '../icon/Location';
 import Wifi from '../icon/Wifi';
 import Support from '../icon/Support';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import SearchInput from './SearchInput';
+import { DESTINATIONS } from "../../hooks/destination";
+import { SubText, SubTitle } from '../ui/text';
+
 
 // Sample data for dynamic items
 const heroData = [
@@ -28,99 +30,94 @@ const heroData = [
 ];
 
 const Hero = () => {
-  // const [showSearchModal, setShowSearchModal] = useState(false)
-  const [searchText, setSearchText] = useState('');
-  
-  return (
-    <div className="relative overflow-hidden">
-      <div className="min-w-0 relative h-[1000px] lg:h-[750px] w-full">
-        <img src={HeroBg} alt="HeroBg" className="w-full h-full object-cover" />
-      </div>
+  const navigate = useNavigate();
 
-      <div className="absolute inset-0 px-5 lg:px-14 bg-black/40 text-white">
-        <Container className="flex flex-col lg:flex-row items-center justify-center gap-10 py-8 lg:py-[10%]">
-          <div className="">
+  const destinationData = DESTINATIONS.slice(0, 4);
+
+  return (
+    <div className="relative overflow-hidden h-[1060px] lg:h-[750px] w-full mb-10">
+      <div className="relative z-10 h-full">
+        <div className="absolute inset-0 bg-black/50 text-white"></div>
+        <div className="absolute inset-0">
+          <img src={HeroBg} alt="HeroBg" className="w-full h-full object-cover" />
+        </div>
+
+        <Container className="h-full relative z-10 py-24 lg:py-0">
+          <div className="flex flex-col lg:grid lg:grid-cols-2 gap-8 lg:gap-5 h-full lg:items-center">
             <div className="flex flex-col gap-2">
-              <p className="text-[45px] md:text-[56px] font-bold text-white leading-tight">
+              <SubText className="text-5xl md:text-6xl font-bold text-white leading-tight">
                 Stay Connected
                 <span className="block text-gray-500">Wherever Life</span>
                 <span className="block text-gray-500">Takes You.</span>
-              </p>
+              </SubText>
 
-              <p className="text-[16px] md:text-[20px] text-left text-white max-w-[500px]">
+              <SubText className="text-lg md:text-xl text-left text-white max-w-[500px] my-2">
                 Skip roaming fees and activate mobile data in minutes with Envilon's global eSIM. Fast, flexible, and 100% digital.
-              </p>
+              </SubText>
 
-              <div className="mt-2.5 max-w-lg w-full relative">
-                <input
-                  type="text"
-                  name="search"
-                  onChange={(e) => setSearchText(e.target.value)}
-                  value={searchText}
-                  placeholder="Where are you going ..."
-                  className="bg-white/70 w-full py-3 px-12 rounded-sm text-lg placeholder:text-base placeholder:text-[#71717A] placeholder:tracking-wide sm:text-sm"
-                />
-
-                {searchText ? (
-                  <IoClose onClick={() => setSearchText("")}
-                    className="absolute top-2.5 left-3 w-6 h-6 text-[#71717A] cursor-pointer duration-200" />
-                ) : (
-                  <IoSearch className="absolute top-2.5 left-3 w-6 h-6 text-[#71717A] cursor-pointer duration-200" />
-                )}
-              </div>
+              <SearchInput
+                variant="default"
+                placeholder="Where are you going ..."
+              />
 
               <div className="flex items-center gap-6 md:gap-10 pt-6">
                 {heroData.map((item, index) => (
                   <div key={index} className="flex flex-col items-center text-center gap-1.5 w-28">
-                    <div className="bg-white/40 dark:bg-[#2D4653] p-2 rounded-full">
-                      <item.icon className="w-8 h-8 text-white dark:text-[#7EC7CE]" />
+                    <div className="bg-[#2D4653] p-2 rounded-full">
+                      <item.icon className="w-8 h-8 text-[#7EC7CE]" />
                     </div>
 
-                    <h2>
+                    <SubTitle className="font-bold text-xl text-white">
                       {item.title}
-                    </h2>
+                    </SubTitle>
 
-                    <p>
+                    <SubText className="text-[#E8E2D9] text-lg">
                       {item.text}
-                    </p>
+                    </SubText>
                   </div>
                 ))}
               </div>
             </div>
-          </div>
 
-          <div className="flex-1 w-full l flex items-center justify-center">
-            <div className="bg-white/60 w-full md:w-[500px] p-6 rounded-[20px] flex flex-col items-center justify-center gap-3">
-              <h3 className="text-[#033043B2] font-semibold text-xl">
-                Popular destinations
-              </h3>
+            <div className="flex-1 w-full flex items-center justify-center">
+              <div className="bg-white/60 w-full md:w-[500px] p-6 rounded-[20px] flex flex-col items-center justify-center gap-5">
+                <h3 className="text-[#033043B2] font-semibold text-xl">
+                  Popular destinations
+                </h3>
 
-              <div className="grid grid-cols-2 gap-3">
-                {
-                  destinationData.map((item) => (
-                    <div key={item.id} className="flex flex-col items-center gap-3 border border-[#11232C] rounded-[20px] py-2 px-5 md:px-8">
-                      <img src={item.Icon} alt={item.name} className="w-[50px] h-[30px]" />
+                <div className="grid grid-cols-2 gap-3">
+                  {destinationData.map((dest) => (
+                    <div key={dest.slug}
+                      onClick={() =>
+                        navigate(`/destination/${dest.slug}`, {
+                          state: { dest },
+                        })
+                      }
+                      className="flex flex-col items-center gap-1 border border-[#11232C] rounded-[20px] py-2 px-5 md:px-8 cursor-pointer">
+                      <img src={dest.flag} alt={dest.country} className="w-[50px] h-[35px]" />
 
                       <p className="text-sm text-[#033043]">
-                        {item.name}
+                        {dest.country}
                       </p>
 
                       <h3 className="font-semibold text-[16px] text-[#11232C]">
-                        from {item.price}
+                        from {dest.price}
                       </h3>
                     </div>
                   ))
-                }
-              </div>
+                  }
+                </div>
 
-              <Link to="/" className="bg-[#EB9653] text-sm py-3 px-7 rounded-sm">
-                Browse All Destinations
-              </Link>
+                <button onClick={() => navigate("/destination")}
+                  className="bg-[#E27E36] text-white text-sm uppercase tracking-wider py-3 px-7 rounded-sm transition-all duration-300 transform hover:scale-105 hover:bg-[#c45e15]">
+                  Browse All Destinations
+                </button>
+              </div>
             </div>
           </div>
         </Container>
-      </div>
-    </div>
+      </div >
+    </div >
   )
 }
 

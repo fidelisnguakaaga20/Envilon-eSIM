@@ -33,7 +33,7 @@ const LoginPage = () => {
         </div>
 
         <div>
-          <SubTitle className="text-black dark:text-white text-2xl font-semibold">
+          <SubTitle className="text-[#033043] dark:text-white text-2xl font-semibold">
             Welcome Back
           </SubTitle>
         </div>
@@ -99,9 +99,10 @@ const LoginPage = () => {
               {/* Remember & Forgot */}
               <div className="flex items-center justify-between text-sm">
                 <label className="flex items-center gap-2 text-gray-700 dark:text-gray-300">
-                  <Field type="checkbox" name="remember" className="w-4 h-4" />
+                  <Field type="checkbox" name="remember" className="w-4 h-4 text-[#033043] dark:text-white" />
                   Remember me
                 </label>
+                
                 <Link to="/forgot-password" className="text-[#7EC7CE] hover:text-[#a4cbcf]">
                   Forgot password?
                 </Link>
@@ -139,7 +140,7 @@ const LoginPage = () => {
         </Formik>
 
 
-        <div className="text-center text-sm text-[#212121] dark:text-white mt-4">
+        <div className="text-center text-sm text-[#033043] dark:text-white mt-4">
           Don’t have an account?{" "}
           <Link to="/signup" className="text-[#7EC7CE] hover:text-[#a4cbcf]">
             Sign up

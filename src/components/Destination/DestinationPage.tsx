@@ -2,11 +2,10 @@ import React, { useState } from 'react'
 import { DESTINATIONS } from '../../hooks/destination';
 import Container from '../../layouts/Container';
 import { ChevronDown } from 'lucide-react';
-import { IoClose, IoSearch } from 'react-icons/io5';
 import { Link } from 'react-router-dom';
-import Location from '../icon/Location';
 import Star from '../icon/Star';
 import Wifi from '../icon/Wifi';
+import SearchInput from '../Home/SearchInput';
 
 const ITEMS_PER_PAGE = 9;
 
@@ -40,36 +39,18 @@ const DestinationPage = () => {
   return (
     <Container className="pt-14 md:pt-22 pb-10 px-4 lg:px-6">
       <div className="flex flex-row items-center gap-4 mb-8 max-w-[700px] mx-auto">
-        <div className="flex-1 w-full relative">
-          <input
-            type="text"
-            placeholder="Search for your destination"
-            value={searchTerm}
-            onChange={(e) => {
-              setSearchTerm(e.target.value);
-              setCurrentPage(1); // Reset to first page when searching
-            }}
-            className="w-full pl-10 pr-4 py-3 text-[#59595c] dark:text-white border dark:border-white rounded-2xl focus:outline-none"
-          />
-          {searchTerm ? (
-            <IoClose
-              onClick={() => setSearchTerm("")}
-              className="absolute top-4 right-3 w-5 h-5 text-[#59595c] dark:text-white cursor-pointer duration-200"
-            />
-          ) : (
-            <IoSearch
-              className="absolute top-4 left-3 w-5 h-5 text-[#59595c] dark:text-white pointer-events-none"
-            />
-          )}
-        </div>
+        <SearchInput 
+        variant="transparent" 
+        placeholder="Search for your destination"
+        />
 
-        <button className="flex items-center gap-2 p-3 border dark:border-white rounded-2xl text-sm font-medium hover:bg-gray-50 transition">
+        <button className="flex items-center gap-2 p-3 border border-gray-400 dark:border-white rounded-2xl text-sm font-medium hover:bg-gray-50 transition">
           {currency}
           <ChevronDown className="w-4 h-4" />
         </button>
       </div>
 
-      <div className="flex justify-center items-center overflow-x-auto pb-2 ">
+      <div className="flex justify-center items-center overflow-x-auto py-2 ">
         {["Single Country", "Region eSIM", "Global eSIM"].map((filter) => (
           <button
             key={filter}
@@ -104,10 +85,10 @@ const DestinationPage = () => {
                       className="w-8 h-8 mb-2 object-contain"
                     />
                     <div>
-                      <h3 className="font-bold text-lg text-foreground">
+                      <h3 className="font-bold text-lg text-[#033043] dark:text-white">
                         {dest.country}
                       </h3>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-[#033043B2] dark:text-[#E8E2D9]">
                         {dest.region}
                       </p>
                     </div>
@@ -120,16 +101,17 @@ const DestinationPage = () => {
                     </div>
                     <div className="flex items-center gap-1">
                       <Star className="w-4 h-4 fill-[#E27E36] text-[#E27E36]" />
-                      <span className="text-foreground font-medium">
+                      <span className="text-[#033043B2] dark:text-[#E8E2D9] font-medium">
                         {dest.rating}
                       </span>
                     </div>
                   </div>
 
                   <div className="flex justify-between items-center">
-                    <div className="">
-                    <p className="text-sm text-muted-foreground">Starting From</p>
-                    <p className="text-2xl font-bold text-foreground">
+                    <div className="space-y-1">
+                    <p className="text-sm text-[#033043B2] dark:text-[#E8E2D9]">Starting From</p>
+
+                    <p className="text-2xl font-bold text-[#033043] dark:text-white">
                       ${dest.price.toFixed(2)}
                     </p>
                   </div>

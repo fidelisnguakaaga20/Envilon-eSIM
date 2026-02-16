@@ -8,16 +8,8 @@ import { SubText, SubTitle } from '../components/ui/text'
 import { useDispatch, useSelector } from 'react-redux';
 import type { RootState, AppDispatch } from '../store';
 import { fetchUserById } from '../redux/userSlice';
-import { Badge } from '../components/ui/badge'
-import { Button } from '../components/ui/button'
-import Notification from '../components/icon/Notification'
 import NotificationDropdown from '../components/NotificationDropdown'
 
-// interface ProfileNavbarProps {
-//   title?: string;
-//   showNotificationPanel?: boolean;
-//   onToggleNotificationPanel?: () => void;
-// }
 
 const ProfileNavbar = () => {
   const { theme, setTheme } = useTheme();
@@ -48,25 +40,6 @@ const ProfileNavbar = () => {
         <div className="relative flex-1 flex justify-end gap-5 md:gap-10">
           {/* Theme notification */}
           <NotificationDropdown />
-          {/* <button
-            className="relative"
-            onClick={onToggleNotificationPanel}
-          >
-            <Notification className="w-6 h-6" />
-            {notificationCount > 0 && (
-              <Badge
-                variant="destructive"
-                className="absolute top-1 -right-1 h-4 w-4 rounded-full p-0 flex items-center justify-center text-xs"
-              >
-                {notificationCount}
-              </Badge>
-            )}
-          </button> */}
-
-          {/* Notification Dropdown */}
-            {/* {showNotificationPanel && (
-              <NotificationDropdown />
-            )} */}
 
           {/* Theme Toggle */}
           <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} className="cursor-pointer">

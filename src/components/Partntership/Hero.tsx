@@ -6,8 +6,8 @@ import { Button } from '../ui/button'
 
 const Hero = () => {
   return (
-    <div className="pt-[28%] md:pt-[15%] lg:pt-[10%] pb-14 md:pb-22 bg-gradient-to-r from-[#E9E3D5] to-[#ffffff] dark:from-[#2D3748] dark:to-[#141B24]">
-      <Container className="px-4 lg:px-6">
+    <div className="pt-26 lg:pt-32 lg:pb-14 bg-gradient-to-r from-[#E9E3D5] to-[#ffffff] dark:from-[#2D3748] dark:to-[#141B24]">
+      <Container className="px-4 lg:px-6 py-0">
         <div className="flex flex-col items-center text-center gap-4 mb-10">
           <Title className="text-2xl md:text-4xl font-semibold text-[#033043] dark:text-white">
             Partner with Envilon eSIM Share Connectivity, Earn Instantly.

@@ -28,7 +28,7 @@ const Impact = () => {
   
   return (
     <div className="py-14 md:py-22 bg-white dark:bg-[#141B24]">
-      <Container className="px-4 lg:px-6">
+      <Container className="px-4 lg:px-6 py-0">
         <div className="flex flex-col items-center text-center gap-4 mb-10">
           <div className="bg-[#F5EBE5] py-1.5 px-3 rounded-full flex flex-row items-center gap-3">
             <p className="text-base text-[#EB9653]">Our Impact</p>

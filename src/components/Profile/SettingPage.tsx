@@ -47,7 +47,7 @@ const SettingPage = () => {
   return (
     <div className="mb-14 md:mb-10">
       <div className="max-w-3xl mx-auto space-y-6 py-10 px-5">
-        <SubTitle className="text-xl sm:text-2xl font-semibold text-black dark:text-white mb-6">
+        <SubTitle className="text-xl sm:text-2xl font-semibold text-[#033043] dark:text-white mb-6">
           Account settings
         </SubTitle>
 
@@ -56,16 +56,16 @@ const SettingPage = () => {
             <div className="flex items-center space-x-3 mb-6">
               <User className="w-6 h-6 text-[#144E5A] dark:text-[#7EC7CE]" />
 
-              <SubTitle className="text-lg font-medium text-black dark:text-white">Account Info</SubTitle>
+              <SubTitle className="text-lg font-medium text-[#033043] dark:text-white">Account Info</SubTitle>
             </div>
 
-            <Button
+            <button
               onClick={() => setEditProfileOpen(true)}
-              className="flex items-center space-x-1 bg-transparent text-base text-black dark:text-white"
+              className="flex items-center space-x-1 bg-transparent text-base text-[#033043] dark:text-white"
             >
-              <Edit className="w-10 h-10 text-[#144E5A] dark:text-[#7EC7CE]" />
+              <Edit className="w-5 h-5 text-[#144E5A] dark:text-[#7EC7CE]" />
               <span>Edit</span>
-            </Button>
+            </button>
           </div>
 
           <div className="flex flex-col items-start space-x-6">
@@ -87,11 +87,11 @@ const SettingPage = () => {
               </div>
 
               <div className="space-y-3">
-                <p>
+                <p className="text-[#033043] dark:text-white">
                   {`${user.firstName} ${user.lastName}`.trim() || 'Guest'}
                 </p>
 
-                <p className="text-xs text-black dark:text-white">
+                <p className="text-xs text-[#033043B2] dark:text-[#E8E2D9]">
                   Click the edit button to change your profile picture
                 </p>
 
@@ -101,8 +101,8 @@ const SettingPage = () => {
                   onClick={() => setChangePhotoOpen(true)}
                   className="flex items-center space-x-2 text-xs"
                 >
-                  <Edit className="w-3 h-3" />
-                  <span>Change Photo</span>
+                  <Edit className="w-3 h-3 text-[#033043] dark:text-white" />
+                  <span className="text-[#033043] dark:text-white">Change Photo</span>
                 </Button>
 
 
@@ -123,32 +123,32 @@ const SettingPage = () => {
                 </div>
 
                 <div className="flex flex-row justify-between items-center">
-                  <SubTitle className="text-black dark:text-white">
+                  <SubTitle className="text-[#033043] dark:text-white">
                     Name:
                   </SubTitle>
-                  <p className="text-black dark:text-white font-light">{`${user.firstName} ${user.lastName}`.trim() || 'Guest'}</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">{`${user.firstName} ${user.lastName}`.trim() || 'Guest'}</p>
                 </div>
 
                 <div className="flex flex-row justify-between items-center">
-                  <SubTitle className="text-black dark:text-white">
+                  <SubTitle className="text-[#033043] dark:text-white">
                     Email:
                   </SubTitle>
-                  <p className="text-black dark:text-white font-light">{user.email || 'Guest'}</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">{user.email || 'Guest'}</p>
                 </div>
 
                 <div className="flex flex-row justify-between items-center">
-                  <SubTitle className="text-black dark:text-white">
+                  <SubTitle className="text-[#033043] dark:text-white">
                     Phone Number:
                   </SubTitle>
-                  <p className="text-black dark:text-white font-light">{user.phoneNumber || 'Guest'}</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">{user.phoneNumber || 'Guest'}</p>
                 </div>
               </div>
 
               <div className="flex flex-row justify-between items-center">
-                <SubTitle className="text-black dark:text-white">
+                <SubTitle className="text-[#033043] dark:text-white">
                   Gender:
                 </SubTitle>
-                <p className="text-black dark:text-white font-light">{user.gender || 'Guest'}</p>
+                <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">{user.gender || 'Guest'}</p>
               </div>
 
               <div className="pt-4">
@@ -164,11 +164,11 @@ const SettingPage = () => {
 
                 <div className="flex flex-row justify-between items-center">
                   <div>
-                    <SubTitle className="text-black dark:text-white">
+                    <SubTitle className="text-[#033043] dark:text-white">
                       Password
                     </SubTitle>
 
-                    <p className="text-black dark:text-white/70 font-light text-sm">
+                    <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light text-sm">
                       Last changed 30 days ago
                     </p>
                   </div>
@@ -176,6 +176,7 @@ const SettingPage = () => {
                   <Button
                     variant="outline"
                     onClick={() => setChangePasswordOpen(true)}
+                    className="text-[#033043] dark:text-white"
                   >
                     Change Password
                   </Button>
@@ -196,9 +197,9 @@ const SettingPage = () => {
                 <div className="mt-5">
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
-                      <SubTitle className="text-black dark:text-white">Email alerts</SubTitle>
+                      <SubTitle className="text-[#033043] dark:text-white">Email alerts</SubTitle>
 
-                      <p className="text-black dark:text-white/70 font-light text-sm">
+                      <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light text-sm">
                         Receive notifications about your eSIM plans
                       </p>
                     </div>
@@ -223,31 +224,31 @@ const SettingPage = () => {
           <div className="flex items-center space-x-3 mb-6">
             <Settings className="w-6 h-6 text-[#144E5A] dark:text-[#7EC7CE]" />
 
-            <SubTitle className="text-lg font-medium text-black dark:text-white">Preferences
+            <SubTitle className="text-lg font-medium text-[#033043] dark:text-white">Preferences
             </SubTitle>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 ">
             <div className="p-4 bg-[#9CC5CA4D] dark:bg-white/50 rounded-lg space-y-2">
-              <SubText className="text-sm font-medium text-slate-700 flex items-center gap-2">
+              <SubText className="text-sm font-medium text-[#033043] dark:text-white flex items-center gap-2">
                 {/* <Globe className="h-4 w-4 text-blue-600" /> */}
                 Timezone
               </SubText>
-              <p className="text-black/80 font-medium text-sm">{getTimezoneLabel(user.timezone)}</p>
+              <p className="text-[#033043B2] dark:text-[#E8E2D9] font-medium text-sm">{getTimezoneLabel(user.timezone)}</p>
             </div>
             <div className="p-4 bg-[#9CC5CA4D] dark:bg-white/50 rounded-lg space-y-2">
-              <SubText className="text-sm font-medium text-slate-700 flex items-center gap-2">
+              <SubText className="text-sm font-medium text-[#033043] dark:text-white flex items-center gap-2">
                 {/* <Languages className="h-4 w-4 text-green-600" /> */}
                 Language
               </SubText>
-              <p className="text-black/80 font-medium text-sm">{getLanguageLabel(user.language)}</p>
+              <p className="text-[#033043B2] dark:text-[#E8E2D9] font-medium text-sm">{getLanguageLabel(user.language)}</p>
             </div>
             <div className="p-4 bg-[#9CC5CA4D] dark:bg-white/50 rounded-lg space-y-2">
-              <SubText className="text-sm font-medium text-slate-700 flex items-center gap-2">
+              <SubText className="text-sm font-medium text-[#033043] dark:text-white flex items-center gap-2">
                 {/* <DollarSign className="h-4 w-4 text-orange-600" /> */}
                 Currency
               </SubText>
-              <p className="text-black/80 font-medium text-sm">{getCurrencyLabel(user.currency)}</p>
+              <p className="text-[#033043B2] dark:text-[#E8E2D9] font-medium text-sm">{getCurrencyLabel(user.currency)}</p>
             </div>
           </div>
         </div>

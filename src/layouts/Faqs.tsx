@@ -25,7 +25,7 @@ const Faqs: React.FC<FaqsProps> = ({
   return (
     <Container className="py-14 md:pb-22 px-4 lg:px-6">
       <div className="max-w-2xl mx-auto">
-        <SubTitle className="text-xl md:text-2xl font-bold text-[#033043] dark:text-white text-center">
+        <SubTitle className="text-xl md:text-2xl font-semibold text-[#033043] dark:text-white text-center">
           {title}
         </SubTitle>
 

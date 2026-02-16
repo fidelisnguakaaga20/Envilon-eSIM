@@ -170,7 +170,7 @@ const OrderHistoryPage = () => {
         </Tabs>
 
         <div className="flex justify-center pt-6">
-          <Button variant="ghost" className="text-blue-600 hover:text-blue-700">
+          <Button variant="ghost" className="text-[#033043] dark:text-white hover:text-[#033043B2] dark:hover:text-[#E8E2D9]">
             View full order history
             <ChevronRight className="w-4 h-4 ml-1" />
           </Button>

@@ -8,6 +8,7 @@ import { BsEye } from 'react-icons/bs';
 import { Mail } from 'lucide-react';
 import Support from '../icon/Support';
 import { logo2, overlay } from '../../assets';
+import { SubTitle } from '../ui/text';
 
 interface ChangePasswordModalProps {
   isOpen: boolean;
@@ -130,8 +131,10 @@ const ChangePasswordModal = ({ isOpen, onClose }: ChangePasswordModalProps) => {
         <div className="mx-auto w-12 h-12 bg-[#9CC5CA33] rounded-full flex items-center justify-center mb-4">
           <Mail className="h-6 w-6 text-[#144E5A] dark:text-[#7EC7CE]" />
         </div>
-        <h3 className="text-lg font-semibold text-black dark:text-white">Enter your email</h3>
-        <p className="text-sm text-black/60 dark:text-white/60 mt-1">
+
+        <SubTitle className="text-lg font-semibold text-[#033043] dark:text-white">Enter your email</SubTitle>
+
+        <p className="text-sm text-[#033043B2] dark:text-[#E8E2D9] mt-1">
           We'll send a verification code to your email address
         </p>
       </div>
@@ -185,8 +188,10 @@ const ChangePasswordModal = ({ isOpen, onClose }: ChangePasswordModalProps) => {
         <div className="mx-auto w-12 h-12 bg-[#9CC5CA33] rounded-full flex items-center justify-center mb-4">
           <Support className="h-6 w-6 text-[#144E5A] dark:text-[#7EC7CE]" />
         </div>
-        <h3 className="text-lg font-semibold text-black dark:text-white">Enter verification code</h3>
-        <p className="text-sm text-black/60 dark:text-white/60 mt-1">
+
+        <SubTitle className="text-lg font-semibold text-[#033043] dark:text-white">Enter verification code</SubTitle>
+
+        <p className="text-sm text-[#033043B2] dark:text-[#E8E2D9] mt-1">
           We sent a 6-digit code to <span className="font-medium">{submittedEmail}</span>
         </p>
       </div>
@@ -221,7 +226,7 @@ const ChangePasswordModal = ({ isOpen, onClose }: ChangePasswordModalProps) => {
       {/* Timer and Resend */}
       <div className="flex flex-col text-sm gap-2">
         <p className="text-[#28A745]">{`${timer} secs`}</p>
-        <p className="text-gray-600 dark:text-white">
+        <p className="text-[#033043] dark:text-white">
           Didn’t get the code?{" "}
           <button
             disabled={!resendAvailable}
@@ -262,8 +267,10 @@ const ChangePasswordModal = ({ isOpen, onClose }: ChangePasswordModalProps) => {
         <div className="mx-auto w-12 h-12 bg-[#9CC5CA33] rounded-full flex items-center justify-center mb-4">
           <Support className="h-6 w-6 text-[#144E5A] dark:text-[#7EC7CE]" />
         </div>
-        <h3 className="text-lg font-semibold text-black dark:text-white">Set new password</h3>
-        <p className="text-sm text-black/60 dark:text-white/60 mt-1">
+
+        <SubTitle className="text-lg font-semibold text-[#033043] dark:text-white">Set new password</SubTitle>
+
+        <p className="text-sm text-[#033043B2] dark:text-[#E8E2D9] mt-1">
           Choose a strong password for your account
         </p>
       </div>
@@ -357,8 +364,9 @@ const ChangePasswordModal = ({ isOpen, onClose }: ChangePasswordModalProps) => {
       <img src={overlay} alt="logo2" className="w-[100px] h-[100px]" />
 
       <div>
-        <h3 className="text-black dark:text-white text-2xl font-semibold mb-2 text-center">Congratulations!</h3>
-        <p className="text-black dark:text-white text-sm text-center">
+        <SubTitle className="text-[#033043] dark:text-white text-2xl font-semibold mb-2 text-center">Congratulations!</SubTitle>
+
+        <p className="text-[#033043B2] dark:text-[#E8E2D9] text-sm text-center">
           Your password has been successfully updated. You can now use your new password to sign in.
         </p>
       </div>
@@ -389,7 +397,7 @@ const ChangePasswordModal = ({ isOpen, onClose }: ChangePasswordModalProps) => {
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-md bg-white dark:bg-[#141B24]">
         <DialogHeader className="flex flex-row items-center justify-between pb-4">
-          <DialogTitle className="text-xl font-semibold">Change Password</DialogTitle>
+          <DialogTitle className="text-xl font-semibold text-[#033043] dark:text-white">Change Password</DialogTitle>
           {/* {currentStep !== 'success' && (
             
           )} */}

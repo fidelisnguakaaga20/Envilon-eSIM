@@ -57,12 +57,12 @@ const ChangePhotoModal = ({ isOpen, onClose, onSave }: ChangePhotoModalProps) =>
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-md bg-white dark:bg-[#141B24]">
         <DialogHeader className="flex flex-row items-center justify-between pb-4">
-          <DialogTitle className="text-xl font-semibold">Change Photo</DialogTitle>
+          <DialogTitle className="text-xl font-semibold text-[#033043] dark:text-white">Change Photo</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4">
           <div className="text-center">
-            <p className="text-sm text-black/60 dark:text-white/60 mb-4">
+            <p className="text-sm text-[#033043B2] dark:text-[#E8E2D9] mb-4">
               Upload a photo from your device (max 5MB)
             </p>
 
@@ -73,7 +73,8 @@ const ChangePhotoModal = ({ isOpen, onClose, onSave }: ChangePhotoModalProps) =>
             >
               <div className="flex flex-col items-center gap-2">
                 <Upload className="h-6 w-6 text-gray-400" />
-                <span className="text-sm">
+                
+                <span className="text-sm text-[#033043] dark:text-white">
                   {uploadedImage ? 'Change Photo' : 'Click to upload'}
                 </span>
               </div>
@@ -87,7 +88,7 @@ const ChangePhotoModal = ({ isOpen, onClose, onSave }: ChangePhotoModalProps) =>
               className="hidden"
             />
             
-            <p className="text-sm text-black/60 dark:text-white/60 mt-4">
+            <p className="text-sm text-[#033043B2] dark:text-[#E8E2D9] mt-4">
               Supported formats: JPG, PNG, GIF
             </p>
           </div>
@@ -101,6 +102,7 @@ const ChangePhotoModal = ({ isOpen, onClose, onSave }: ChangePhotoModalProps) =>
             >
               Cancel
             </Button>
+
             <Button
               onClick={handleSave}
               className="flex-1 bg-[#E27E36] hover:bg-[#775841] text-white py-2 rounded-md transition"

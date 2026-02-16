@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet, ScrollRestoration } from "react-router-dom";
 import BackgroundLayout from "./layouts/BackgroundLayout";
 import Home from "./pages/home";
 import SignUp from "./pages/signup";
@@ -27,18 +27,40 @@ import Destination from "./pages/destination";
 import Destinations from "./pages/destination/Destinations";
 import ScrollToTop from "./components/ScrollToTop";
 import Business from "./pages/business";
+import { Toaster } from "react-hot-toast";
+import Checkout from "./pages/destination/Checkout";
 
 const AppLayout = () => (
   <BackgroundLayout>
     <ScrollToTop />
+    <ScrollRestoration />
     <Outlet />
+    <Toaster
+      position="top-right"
+      toastOptions={{
+        style: {
+          background: "#000000",
+          color: "#ffffff",
+        },
+      }}
+    />
   </BackgroundLayout>
 );
 
 const PlainLayout = () => (
   <>
     <ScrollToTop />
+    <ScrollRestoration />
     <Outlet />
+    <Toaster
+      position="bottom-right"
+      toastOptions={{
+        style: {
+          background: "#000000",
+          color: "#ffffff",
+        },
+      }}
+    />
   </>
 );
 
@@ -73,6 +95,7 @@ const router = createBrowserRouter([
       { path: "verify-otp", element: <VerifyOTP /> },
       { path: "create-password", element: <CreatePassword /> },
       { path: "success", element: <Success /> },
+      {path: "/checkout/:slug", element: <Checkout />},
 
       // Profile routes with nested children
       {

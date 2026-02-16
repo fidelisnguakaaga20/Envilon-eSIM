@@ -67,17 +67,17 @@ const AddDeviceDialog = ({ onAddDevice }: AddDeviceDialogProps) => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="ghost" className="gap-2 bg-transparent border border-gray-500 text-black dark:text-white">
+        <Button variant="ghost" className="gap-2 bg-transparent border border-gray-500 text-black text-[#033043] dark:text-white">
           <Plus className="w-8 h-8" />
           Add Devices
         </Button>
       </DialogTrigger>
 
-      <DialogContent className="w-full sm:max-w-[425px] bg-white dark:bg-[#141B24]">
+      <DialogContent className="w-full sm:max-w-[425px] text-[#033043] text-[#033043] dark:text-white">
         <DialogHeader>
           <DialogTitle className="text-xl font-medium mb-1">Add New Device</DialogTitle>
 
-          <DialogDescription className="text-sm mb-2">
+          <DialogDescription className="text-sm mb-2 text-[#033043B2] dark:text-[#E8E2D9]">
             Register a new device to manage your eSIM plans
           </DialogDescription>
         </DialogHeader>
@@ -97,7 +97,7 @@ const AddDeviceDialog = ({ onAddDevice }: AddDeviceDialogProps) => {
                   name="name"
                   placeholder="e.g., iPhone 14"
                   autoComplete="off"
-                  className="w-full px-4 py-2 border rounded-md bg-transparent dark:text-white dark:border-gray-700 focus:outline-none"
+                  className="w-full px-4 py-2 border rounded-md bg-transparent text-[#033043] dark:text-white dark:border-gray-700 focus:outline-none"
                 />
                 <ErrorMessage name="name" component="div" className="text-xs text-red-500 mt-1" />
               </div>
@@ -130,7 +130,7 @@ const AddDeviceDialog = ({ onAddDevice }: AddDeviceDialogProps) => {
                   id="model"
                   name="model"
                   placeholder="e.g., iPhone 14 Pro"
-                  className="w-full px-4 py-2 border rounded-md bg-transparent dark:text-white dark:border-gray-700 focus:outline-none"
+                  className="w-full px-4 py-2 border rounded-md bg-transparent text-[#033043] dark:text-white dark:border-gray-700 focus:outline-none"
                 />
               </div>
 
@@ -140,7 +140,7 @@ const AddDeviceDialog = ({ onAddDevice }: AddDeviceDialogProps) => {
                   id="os"
                   name="os"
                   placeholder="e.g., iOS 17.0"
-                  className="w-full px-4 py-2 border rounded-md bg-transparent dark:text-white dark:border-gray-700 focus:outline-none"
+                  className="w-full px-4 py-2 border rounded-md bg-transparent text-[#033043] dark:text-white dark:border-gray-700 focus:outline-none"
                 />
               </div>
 
@@ -148,7 +148,8 @@ const AddDeviceDialog = ({ onAddDevice }: AddDeviceDialogProps) => {
                 <Button type="button" variant="outline" onClick={() => setOpen(false)}>
                   Cancel
                 </Button>
-                <Button type="submit" disabled={isSubmitting}>
+                <Button type="submit" disabled={isSubmitting}
+                className="bg-[#E27E36] text-white text-sm tracking-wider py-3 px-7 rounded-sm transition-all duration-300 transform hover:scale-105 hover:bg-[#c45e15]">
                   Add Device
                 </Button>
               </div>

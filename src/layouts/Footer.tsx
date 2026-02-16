@@ -4,17 +4,14 @@ import Container from './Container'
 import { logo2 } from '../assets'
 import {
   FiMail, FiPhone,
-  // FiMapPin,
 } from 'react-icons/fi'
 import { FaGooglePlay, FaAppStoreIos } from 'react-icons/fa'
-import { TfiWorld } from 'react-icons/tfi'
-import { BsChevronDown } from 'react-icons/bs'
-import { CgDollar } from 'react-icons/cg'
 import { FaInstagram, FaFacebookF, FaXTwitter } from 'react-icons/fa6'
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from '../components/ui/accordion'
 import { SubText } from '../components/ui/text'
+import LanguageCurrencyPicker from '../components/LanguageCurrencyPicker'
 
 const footerLinks = {
   country: [
@@ -126,13 +123,7 @@ const Footer = () => {
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="flex items-center gap-2 hover:bg-white/25 py-2 px-3 rounded-2xl">
-                  <TfiWorld /><p className="font-semibold">EN</p><BsChevronDown />
-                </div>
-
-                <div className="flex items-center gap-2 hover:bg-white/25 py-2 px-3 rounded-2xl">
-                  <CgDollar /><p className="font-semibold">USD</p><BsChevronDown />
-                </div>
+                {/* <LanguageCurrencyPicker /> */}
               </div>
             </div>
           </div>
@@ -185,7 +176,7 @@ const Footer = () => {
             ))}
           </div>
         </div>
-      </Container>
+      </Container> 
     </footer>
   )
 }

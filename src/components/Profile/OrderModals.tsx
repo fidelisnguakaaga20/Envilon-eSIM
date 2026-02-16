@@ -113,9 +113,9 @@ export function ReceiptModal({ isOpen, onClose, order }: ReceiptModalProps) {
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="w-full h-full max-h-[85vh] overflow-y-auto scrollbar-none sm:max-w-[425px] sm:h-auto sm:max-h-[90vh] lg:max-w-[600px] bg-white dark:bg-[#141B24]">
         <DialogHeader className="">
-          <DialogTitle className="text-xl font-medium mb-1">
+          <DialogTitle className="text-xl font-medium mb-1 text-[#033043] dark:text-white">
             Receipt
-            <DialogDescription className="text-sm mb-2">
+            <DialogDescription className="text-sm mb-2 text-[#033043B2] dark:text-[#E8E2D9]">
               Download your purchase receipt for order {order.id}
             </DialogDescription>
           </DialogTitle>
@@ -130,9 +130,9 @@ export function ReceiptModal({ isOpen, onClose, order }: ReceiptModalProps) {
                 </div>
 
                 <div>
-                  <SubTitle className="font-semibold text-lg">{order.country} {order.plan}</SubTitle>
+                  <SubTitle className="font-semibold text-lg text-[#033043] dark:text-white">{order.country} {order.plan}</SubTitle>
 
-                  <p className="text-gray-600">{order.location}</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9]">{order.location}</p>
                 </div>
               </div>
 
@@ -146,61 +146,61 @@ export function ReceiptModal({ isOpen, onClose, order }: ReceiptModalProps) {
             <div className="grid grid-cols-2 gap-8">
               <div className="space-y-8 text-sm">
                 <div className="space-y-1.5">
-                  <p className="text-black dark:text-white">Order ID:</p>
+                  <p className="text-[#033043] dark:text-white">Order ID:</p>
 
-                  <p className="text-black dark:text-white font-light">{order.id}</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">{order.id}</p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-black dark:text-white">Transaction ID:</p>
+                  <p className="text-[#033043] dark:text-white">Transaction ID:</p>
 
-                  <p className="text-black dark:text-white font-light">TXN-USA-001-2025</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">TXN-USA-001-2025</p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-black dark:text-white">Purchase Date:</p>
+                  <p className="text-[#033043] dark:text-white">Purchase Date:</p>
 
-                  <p className="text-black dark:text-white font-light">{order.date}</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">{order.date}</p>
                 </div>
               </div>
 
               <div className="space-y-8 text-sm">
                 <div className="space-y-1.5">
-                  <p className="text-black dark:text-white">Amount:</p>
+                  <p className="text-[#033043] dark:text-white">Amount:</p>
 
-                  <p className="text-black dark:text-white font-light">
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">
                     {order.price}
                   </p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-black dark:text-white">Payment Method:</p>
+                  <p className="text-[#033043] dark:text-white">Payment Method:</p>
 
-                  <p className="text-black dark:text-white font-light">
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">
                     •••• 4242
                   </p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-black dark:text-white">Expiry Date:</p>
-                  <p className="text-black dark:text-white font-light">June 12, 2025</p>
+                  <p className="text-[#033043] dark:text-white">Expiry Date:</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">June 12, 2025</p>
                 </div>
               </div>
             </div>
           </div>
 
           <div>
-            <SubText className="font-medium text-base text-black dark:text-white mb-2">Order Timeline</SubText>
+            <SubText className="font-medium text-base text-[#033043] dark:text-white mb-2">Order Timeline</SubText>
 
             <div className="flex items-center gap-2 mb-5">
               <div className="bg-green-600 w-5 h-5 rounded-full"></div>
 
               <div className="space-y-3">
-                <SubTitle>
+                <SubTitle className="text-[#033043] dark:text-white">
                   Order Placed
                 </SubTitle>
 
-                <p>
+                <p className="text-[#033043B2] dark:text-[#E8E2D9]">
                   {order.date}
                 </p>
               </div>
@@ -210,11 +210,11 @@ export function ReceiptModal({ isOpen, onClose, order }: ReceiptModalProps) {
               <div className={`w-5 h-5 rounded-full ${order.statusInfo?.circleClass}`}></div>
 
               <div className="space-y-3">
-                <SubTitle>
+                <SubTitle className="text-[#033043] dark:text-white">
                   {order.statusInfo?.label}
                 </SubTitle>
 
-                <p>
+                <p className="text-[#033043B2] dark:text-[#E8E2D9]">
                   {order.statusInfo?.paragraph}
                 </p>
               </div>
@@ -225,12 +225,12 @@ export function ReceiptModal({ isOpen, onClose, order }: ReceiptModalProps) {
             <div className="flex items-center gap-1.5">
               <Support className="w-5 h-5 text-[#144E5A] dark:text-[#7EC7CE]" />
 
-              <p className="font-semibold text-base">
+              <p className="font-semibold text-base text-[#033043] dark:text-white">
                 secure Downloaded:
               </p>
             </div>
 
-            <p className="text-sm">
+            <p className="text-sm text-[#033043B2] dark:text-[#E8E2D9]">
               Your receipt contains sensitive information and is encrypted for your security.
             </p>
           </div>
@@ -261,7 +261,7 @@ export function ViewDetailsModal({ isOpen, onClose, order }: ViewDetailsModalPro
           <DialogTitle className="text-xl font-medium mb-1">
             View Details
           </DialogTitle>
-          <DialogDescription className="text-sm mb-2">
+          <DialogDescription className="text-sm mb-2 text-[#033043B2] dark:text-[#E8E2D9]">
             Download your purchase receipt for order {order.id}
           </DialogDescription>
         </DialogHeader>
@@ -274,9 +274,9 @@ export function ViewDetailsModal({ isOpen, onClose, order }: ViewDetailsModalPro
               </div>
 
               <div>
-                <SubTitle className="font-semibold text-lg">{order.country} {order.plan}</SubTitle>
+                <SubTitle className="font-semibold text-lg text-[#033043] dark:text-white">{order.country} {order.plan}</SubTitle>
 
-                <p className="text-gray-600">{order.location}</p>
+                <p className="text-[#033043B2] dark:text-[#E8E2D9]">{order.location}</p>
               </div>
             </div>
 
@@ -289,36 +289,36 @@ export function ViewDetailsModal({ isOpen, onClose, order }: ViewDetailsModalPro
 
           <div className="grid grid-cols-2 gap-8">
             <div>
-              <SubText className="font-medium text-base text-black dark:text-white mb-2">Order Information</SubText>
+              <SubText className="font-medium text-base text-[#033043] dark:text-white mb-2">Order Information</SubText>
 
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <p className="text-black dark:text-white">Order ID:</p>
+                  <p className="text-[#033043] dark:text-white">Order ID:</p>
 
-                  <p className="text-black dark:text-white font-light">{order.id}</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">{order.id}</p>
                 </div>
 
                 <div className="flex justify-between">
-                  <p className="text-black dark:text-white">Transaction ID:</p>
+                  <p className="text-[#033043] dark:text-white">Transaction ID:</p>
 
-                  <p className="text-black dark:text-white font-light">TXN-USA-001-2025</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">TXN-USA-001-2025</p>
                 </div>
 
                 <div className="flex justify-between">
-                  <p className="text-black dark:text-white">Purchase Date:</p>
-                  <p className="text-black dark:text-white font-light">{order.date}</p>
+                  <p className="text-[#033043] dark:text-white">Purchase Date:</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">{order.date}</p>
                 </div>
 
                 <div className="flex justify-between">
-                  <p className="text-black dark:text-white">Amount:</p>
-                  <p className="text-black dark:text-white font-light">
+                  <p className="text-[#033043] dark:text-white">Amount:</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">
                     {order.price}
                   </p>
                 </div>
 
                 <div className="flex justify-between">
-                  <p className="text-black dark:text-white">Payment Method:</p>
-                  <p className="text-black dark:text-white font-light">
+                  <p className="text-[#033043] dark:text-white">Payment Method:</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">
                     •••• 4242
                   </p>
                 </div>
@@ -326,49 +326,49 @@ export function ViewDetailsModal({ isOpen, onClose, order }: ViewDetailsModalPro
             </div>
 
             <div>
-              <SubTitle className="font-medium text-base text-black dark:text-white mb-2">Plan Details </SubTitle>
+              <SubTitle className="font-medium text-base text-[#033043] dark:text-white mb-2">Plan Details </SubTitle>
 
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <p className="text-black dark:text-white">Activation Date:</p>
-                  <p className="text-black dark:text-white font-light">May 12, 2025</p>
+                  <p className="text-[#033043] dark:text-white">Activation Date:</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">May 12, 2025</p>
                 </div>
 
                 <div className="flex justify-between">
-                  <p className="text-black dark:text-white">Expiry Date:</p>
-                  <p className="text-black dark:text-white font-light">June 12, 2025</p>
+                  <p className="text-[#033043] dark:text-white">Expiry Date:</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">June 12, 2025</p>
                 </div>
 
                 <div className="flex justify-between">
-                  <p className="text-black dark:text-white">Device:</p>
-                  <p className="text-black dark:text-white font-light">iPhone 14</p>
+                  <p className="text-[#033043] dark:text-white">Device:</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">iPhone 14</p>
                 </div>
 
                 <div className="flex justify-between">
-                  <p className="text-black dark:text-white">Data Used:</p>
-                  <p className="text-black dark:text-white font-light">0GB</p>
+                  <p className="text-[#033043] dark:text-white">Data Used:</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">0GB</p>
                 </div>
 
                 <div className="flex justify-between">
-                  <p className="text-black dark:text-white">Data Remaining:</p>
-                  <p className="text-black dark:text-white font-light">10GB</p>
+                  <p className="text-[#033043] dark:text-white">Data Remaining:</p>
+                  <p className="text-[#033043B2] dark:text-[#E8E2D9] font-light">10GB</p>
                 </div>
               </div>
             </div>
           </div>
 
           <div>
-            <SubText className="font-medium text-base text-black dark:text-white mb-2">Order Timeline</SubText>
+            <SubText className="font-medium text-base text-[#033043] dark:text-white mb-2">Order Timeline</SubText>
 
             <div className="flex items-center gap-2 mb-5">
               <div className="bg-green-600 w-5 h-5 rounded-full"></div>
 
               <div className="space-y-3">
-                <SubTitle>
+                <SubTitle className="text-[#033043] dark:text-white">
                   Order Placed
                 </SubTitle>
 
-                <p>
+                <p className="text-[#033043B2] dark:text-[#E8E2D9]">
                   {order.date}
                 </p>
               </div>
@@ -378,11 +378,11 @@ export function ViewDetailsModal({ isOpen, onClose, order }: ViewDetailsModalPro
               <div className={`w-5 h-5 rounded-full ${order.statusInfo?.circleClass}`}></div>
 
               <div className="space-y-3">
-                <SubTitle>
+                <SubTitle className="text-[#033043] dark:text-white">
                   {order.statusInfo?.label}
                 </SubTitle>
 
-                <p>
+                <p className="text-[#033043B2] dark:text-[#E8E2D9]">
                   {order.statusInfo?.paragraph}
                 </p>
               </div>
@@ -390,11 +390,11 @@ export function ViewDetailsModal({ isOpen, onClose, order }: ViewDetailsModalPro
           </div>
 
           <div className="bg-[#9CC5CA4D] dark:bg-[#2D3748] p-3 space-y-3">
-            <p className="font-semibold text-base">
+            <p className="font-semibold text-base text-[#033043] dark:text-white">
               Need help
             </p>
 
-            <p className="text-sm text-center">
+            <p className="text-sm text-center text-[#033043B2] dark:text-[#E8E2D9]">
               If you're having trouble with this order, our support team is here to help.
             </p>
 

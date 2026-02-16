@@ -12,7 +12,7 @@ const CreatePasswordPage = () => {
   const [showConfirm, setShowConfirm] = useState(false);
 
   const PasswordSchema = Yup.object({
-    password: Yup.string().min(12).required('Required'),
+    password: Yup.string().min(8).required('Required'),
     confirmPassword: Yup.string()
       .oneOf([Yup.ref('password')], 'Passwords must match')
       .required('Required'),
@@ -29,11 +29,11 @@ const CreatePasswordPage = () => {
         </div>
 
         <div>
-          <SubTitle className="text-black dark:text-white text-2xl font-semibold mb-2">
+          <SubTitle className="text-[#033043] dark:text-white text-2xl font-semibold mb-2">
             Create New Password
           </SubTitle>
 
-          <SubText className="text-black dark:text-white text-sm">
+          <SubText className="text-[#033043B2] dark:text-[#E8E2D9] text-sm">
             Please enter your new password below.
           </SubText>
         </div>

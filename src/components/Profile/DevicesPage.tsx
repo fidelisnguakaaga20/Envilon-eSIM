@@ -61,7 +61,7 @@ const DevicesPage = () => {
         <div className="flex flex-col gap-3 pt-2 border-gray-100">
           <AddDeviceDialog onAddDevice={addDevice} />
 
-          <Button variant="ghost" className="gap-2bg-transparent border border-gray-500 text-black dark:text-white">
+          <Button variant="ghost" className="gap-2bg-transparent border border-gray-500 text-[#033043] dark:text-white">
             <Support24 className="w-4 h-4" />
             Manage devices profile
           </Button>

@@ -44,9 +44,9 @@ const EditProfileModal = ({ isOpen, onClose, user, onSave }: EditProfileModalPro
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="w-full h-full max-h-[95vh] overflow-y-auto scrollbar-none sm:max-w-[425px] sm:h-auto sm:max-h-[90vh] lg:max-w-[600px] bg-white dark:bg-[#141B24]">
         <DialogHeader className="">
-          <DialogTitle className="text-xl font-medium mb-1">Edit Profile</DialogTitle>
+          <DialogTitle className="text-xl font-medium mb-1 text-[#033043] dark:text-white">Edit Profile</DialogTitle>
 
-          <DialogDescription className="text-sm mb-2">
+          <DialogDescription className="text-sm mb-2 text-[#033043B2] dark:text-[#E8E2D9]">
             Update your personal information and preferences
           </DialogDescription>
         </DialogHeader>
@@ -71,23 +71,23 @@ const EditProfileModal = ({ isOpen, onClose, user, onSave }: EditProfileModalPro
               {/* Name Fields */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="firstName">First Name</label>
+                  <label htmlFor="firstName" className="text-[#033043] dark:text-white">First Name</label>
                   <Field
                     id="firstName"
                     name="firstName"
                     placeholder="Enter your first name"
-                    className="w-full px-4 py-2 border rounded-md bg-transparent dark:text-white dark:border-gray-700 focus:outline-none"
+                    className="w-full px-4 py-2 border rounded-md bg-transparent text-[#033043B2] dark:text-[#E8E2D9] dark:border-gray-700 focus:outline-none"
                   />
                   <ErrorMessage name="firstName" component="p" className="text-sm text-red-500" />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="lastName">Last Name</label>
+                  <label htmlFor="lastName" className="text-[#033043] dark:text-white">Last Name</label>
                   <Field
                     id="lastName"
                     name="lastName"
                     placeholder="Enter your last name"
-                    className="w-full px-4 py-2 border rounded-md bg-transparent dark:text-white dark:border-gray-700 focus:outline-none"
+                    className="w-full px-4 py-2 border rounded-md bg-transparent text-[#033043B2] dark:text-[#E8E2D9] dark:border-gray-700 focus:outline-none"
                   />
                   <ErrorMessage name="lastName" component="p" className="text-sm text-red-500" />
                 </div>
@@ -96,31 +96,31 @@ const EditProfileModal = ({ isOpen, onClose, user, onSave }: EditProfileModalPro
               {/* Contact Fields */}
               <div className="space-y-4">
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="email">Email Address</label>
+                  <label htmlFor="email" className="text-[#033043] dark:text-white">Email Address</label>
                   <Field
                     id="email"
                     name="email"
                     type="email"
                     autoComplete="off"
                     placeholder="Enter your email address"
-                    className="w-full px-4 py-2 border rounded-md bg-transparent dark:text-white dark:border-gray-700 focus:outline-none"
+                    className="w-full px-4 py-2 border rounded-md bg-transparent text-[#033043B2] dark:text-[#E8E2D9] dark:border-gray-700 focus:outline-none"
                   />
                   <ErrorMessage name="email" component="p" className="text-sm text-red-500" />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="phoneNumber">Phone Number</label>
+                  <label htmlFor="phoneNumber" className="text-[#033043] dark:text-white">Phone Number</label>
                   <Field
                     id="phoneNumber"
                     name="phoneNumber"
                     placeholder="Enter your phone number"
-                    className="w-full px-4 py-2 border rounded-md bg-transparent dark:text-white dark:border-gray-700 focus:outline-none"
+                    className="w-full px-4 py-2 border rounded-md bg-transparent text-[#033043B2] dark:text-[#E8E2D9] dark:border-gray-700 focus:outline-none"
                   />
                   <ErrorMessage name="phoneNumber" component="p" className="text-sm text-red-500" />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="gender">Gender</label>
+                  <label htmlFor="gender" className="text-[#033043] dark:text-white">Gender</label>
                   
                   <Select
                     name="gender"
@@ -131,7 +131,7 @@ const EditProfileModal = ({ isOpen, onClose, user, onSave }: EditProfileModalPro
                       <SelectValue placeholder="Select gender" />
                     </SelectTrigger>
 
-                    <SelectContent className="bg-white dark:bg-[#141B24] dark:border-gray-700">
+                    <SelectContent className="text-[#033043B2] dark:text-[#E8E2D9] dark:border-gray-700">
                       <SelectItem value="Male" className="bg-white dark:bg-[#141B24] dark:border-gray-700">
                         Male
                       </SelectItem>
@@ -148,7 +148,7 @@ const EditProfileModal = ({ isOpen, onClose, user, onSave }: EditProfileModalPro
               {/* Preferences */}
               <div className="space-y-4">
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="timezone">Timezone</label>
+                  <label htmlFor="timezone" className="text-[#033043] dark:text-white">Timezone</label>
 
                   <Select
                     name="timezone"
@@ -156,12 +156,12 @@ const EditProfileModal = ({ isOpen, onClose, user, onSave }: EditProfileModalPro
                     onValueChange={(value) => setFieldValue('timezone', value)}
                   >
                     <SelectTrigger id="timezone" className={errors.timezone && touched.timezone ? 'border-red-500' : 'w-full bg-transparent'}>
-                      <SelectValue placeholder="Select your timezone" />
+                      <SelectValue className="text-[#033043B2] dark:text-[#E8E2D9]" placeholder="Select your timezone" />
                     </SelectTrigger>
                     
-                    <SelectContent className="bg-white dark:bg-[#141B24] dark:border-gray-700">
+                    <SelectContent className="text-[#033043B2] dark:text-[#E8E2D9] dark:border-gray-700">
                       {timezones.map((timezone) => (
-                        <SelectItem key={timezone.value} value={timezone.value}>
+                        <SelectItem key={timezone.value} value={timezone.value} className="text-[#033043B2] dark:text-[#E8E2D9]">
                           {timezone.label}
                         </SelectItem>
                       ))}
@@ -171,7 +171,7 @@ const EditProfileModal = ({ isOpen, onClose, user, onSave }: EditProfileModalPro
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="language">Language</label>
+                  <label htmlFor="language" className="text-[#033043] dark:text-white">Language</label>
                   <Select
                     name="language"
                     value={values.language}
@@ -182,7 +182,7 @@ const EditProfileModal = ({ isOpen, onClose, user, onSave }: EditProfileModalPro
                     </SelectTrigger>
                     <SelectContent className="bg-white dark:bg-[#141B24] dark:border-gray-700">
                       {languages.map((language) => (
-                        <SelectItem key={language.value} value={language.value}>
+                        <SelectItem key={language.value} value={language.value} className="text-[#033043B2] dark:text-[#E8E2D9]">
                           {language.label}
                         </SelectItem>
                       ))}
@@ -192,7 +192,7 @@ const EditProfileModal = ({ isOpen, onClose, user, onSave }: EditProfileModalPro
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="currency">Currency</label>
+                  <label htmlFor="currency" className="text-[#033043] dark:text-white">Currency</label>
                   <Select
                     name="currency"
                     value={values.currency}
@@ -203,7 +203,7 @@ const EditProfileModal = ({ isOpen, onClose, user, onSave }: EditProfileModalPro
                     </SelectTrigger>
                     <SelectContent className="bg-white dark:bg-[#141B24] dark:border-gray-700">
                       {currencies.map((currency) => (
-                        <SelectItem key={currency.value} value={currency.value}>
+                        <SelectItem key={currency.value} value={currency.value} className="text-[#033043B2] dark:text-[#E8E2D9]">
                           {currency.label}
                         </SelectItem>
                       ))}

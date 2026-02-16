@@ -42,7 +42,7 @@ const DeviceDetailsDialog = ({ device, open, onOpenChange, onToggleStatus }: Dev
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-full sm:max-w-[425px] bg-white dark:bg-[#141B24]">
         <DialogHeader>
-          <DialogTitle>Device Details</DialogTitle>
+          <DialogTitle className="text-[#033043] dark:text-white">Device Details</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-6">
@@ -69,39 +69,39 @@ const DeviceDetailsDialog = ({ device, open, onOpenChange, onToggleStatus }: Dev
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <SubTitle className="text-sm font-medium text-black dark:text-white">Device Type</SubTitle>
-                <p className="text-sm text-black dark:text-white font-light mt-1">{device.type}</p>
+                <SubTitle className="text-sm font-medium text-[#033043] dark:text-white">Device Type</SubTitle>
+                <p className="text-sm text-[#033043] dark:text-white font-light mt-1">{device.type}</p>
               </div>
 
               <div>
-                <SubTitle className="text-sm font-medium text-black dark:text-white">Status</SubTitle>
-                <p className="text-sm text-black dark:text-white font-light mt-1">{device.status}</p>
+                <SubTitle className="text-sm font-medium text-[#033043] dark:text-white">Status</SubTitle>
+                <p className="text-sm text-[#033043B2] dark:text-[#E8E2D9] font-light mt-1">{device.status}</p>
               </div>
 
               {device.model && (
                 <div>
-                  <SubTitle className="text-sm font-medium text-black dark:text-white">Model</SubTitle>
-                  <p className="text-sm text-black dark:text-white font-light mt-1">{device.model}</p>
+                  <SubTitle className="text-sm font-medium text-[#033043] dark:text-white">Model</SubTitle>
+                  <p className="text-sm text-[#033043B2] dark:text-[#E8E2D9] font-light mt-1">{device.model}</p>
                 </div>
               )}
 
               {device.os && (
                 <div>
-                  <SubTitle className="text-sm font-medium text-black dark:text-white">Operating System</SubTitle>
-                  <p className="text-sm text-black dark:text-white font-light mt-1">{device.os}</p>
+                  <SubTitle className="text-sm font-medium text-[#033043] dark:text-white">Operating System</SubTitle>
+                  <p className="text-sm text-[#033043B2] dark:text-[#E8E2D9] font-light mt-1">{device.os}</p>
                 </div>
               )}
 
               {device.lastSeen && (
                 <div>
-                  <SubTitle className="text-sm font-medium text-black dark:text-white">Last Seen</SubTitle>
-                  <p className="text-sm text-black dark:text-white font-light mt-1">{device.lastSeen}</p>
+                  <SubTitle className="text-sm font-medium text-[#033043] dark:text-white">Last Seen</SubTitle>
+                  <p className="text-sm text-[#033043B2] dark:text-[#E8E2D9] font-light mt-1">{device.lastSeen}</p>
                 </div>
               )}
 
               <div>
-                <SubTitle className="text-sm font-medium text-black dark:text-white">Device ID</SubTitle>
-                <p className="text-sm text-black dark:text-white font-light mt-1 font-mono">{device.id}</p>
+                <SubTitle className="text-sm font-medium text-[#033043] dark:text-white">Device ID</SubTitle>
+                <p className="text-sm text-[#033043B2] dark:text-[#E8E2D9] font-light mt-1 font-mono">{device.id}</p>
               </div>
             </div>
 
@@ -129,12 +129,12 @@ const DeviceDetailsDialog = ({ device, open, onOpenChange, onToggleStatus }: Dev
             <div className="flex items-center gap-1.5">
               <Warning className="w-5 h-5 text-[#144E5A] dark:text-[#7EC7CE]" />
 
-              <p className="font-semibold text-base">
+              <p className="font-semibold text-base text-[#033043] dark:text-white">
                 Warning
               </p>
             </div>
 
-            <p className="text-sm">
+            <p className="text-sm text-[#033043B2] dark:text-[#E8E2D9]">
               This device has 2 {device.status} plans. Removing it will deactivate all associated eSIM plans.
             </p>
           </div>

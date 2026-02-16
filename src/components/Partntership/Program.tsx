@@ -177,7 +177,7 @@ const Program = () => {
         </div>
 
         {/* Advantages */}
-        <div className="mt-10 flex flex-col items-center gap-8">
+        <div className="mt-10 pt-10 flex flex-col items-center gap-8">
           <SubTitle className="text-xl font-bold text-[#033043] dark:text-white text-center">
             What are the advantages?
           </SubTitle>
@@ -196,7 +196,7 @@ const Program = () => {
         </div>
 
         {/* Partner Success */}
-        <div className="mt-14 flex flex-col md:flex-row gap-8">
+        <div className="mt-14 pt-6 flex flex-col md:flex-row gap-8">
           {/* Left */}
           <div className="md:w-2/4 flex flex-col items-start gap-3">
             <div className="bg-[#F5EBE5] py-1.5 px-3 rounded-full flex flex-row items-center gap-3">

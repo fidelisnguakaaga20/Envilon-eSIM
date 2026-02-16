@@ -8,6 +8,9 @@ import { logo2 } from '../assets'
 import { Avatar, AvatarFallback, AvatarImage } from '../components/ui/avatar'
 import { useSelector } from 'react-redux'
 import type { RootState } from '../store'
+import LanguageCurrencyPicker from '../components/LanguageCurrencyPicker'
+import { useT } from '../i18n/useT'
+
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -39,16 +42,18 @@ const user = useSelector((state: RootState) => state.user);
     navigate("/signup");
   };
 
+  const { t } = useT();
+
   const menuItems = [
-    { name: "Home", link: "/" },
-    { name: "Destination", link: "/destination" },
-    { name: "About", link: "/about" },
-    { name: "Partnership", link: "/partnership" },
-    { name: "Contact", link: "/contact" },
+  { name: t("navbar.menu.home"), link: "/" },
+  { name: t("navbar.menu.destination"), link: "/destination" },
+  { name: t("navbar.menu.about"), link: "/about" },
+  { name: t("navbar.menu.partnership"), link: "/partnership" },
+  { name: t("navbar.menu.contact"), link: "/contact" },
   ]
 
   return (
-    <div className="fixed top-0 left-0 w-full px-5 xl:px-0 bg-white dark:bg-white/60 shadow-lg z-[1000]">
+    <div className="sticky top-0 z-50 w-full px-5 xl:px-0 bg-white dark:bg-white/60 shadow-lg">
       <div className="mx-auto lg:max-w-screen-xl flex items-center justify-between p-4 text-[#033043]">
         <Link to="/" className="text-xl font-bold flex flex-row items-center gap-2">
           <img src={logo2} alt="logo2" className="w-[40px] h-[40px]" />
@@ -68,13 +73,7 @@ const user = useSelector((state: RootState) => state.user);
         {/* Language / Theme / Sign Up */}
         <div className="flex items-center gap-3.5">
           {/* Language Selector */}
-          <div className="hidden lg:flex items-center gap-2 hover:bg-black/5 dark:hover:bg-white/25 py-2 px-3 rounded-2xl hoverEffect">
-            <TfiWorld />
-
-            <p>EN</p>
-
-            <BsChevronDown />
-          </div>
+          <LanguageCurrencyPicker showCurrency={false} />
 
 
           {/* Theme Toggle */}

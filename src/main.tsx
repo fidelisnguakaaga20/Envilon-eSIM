@@ -18,12 +18,16 @@ import App from './App.tsx';
 import { Provider } from 'react-redux';
 import { store, persistor } from './store'; // your store file
 import { PersistGate } from 'redux-persist/integration/react';
+import { SettingsProvider } from './context/SettingsProvider.tsx';
+import MainLoader from './components/MainLoader.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Provider store={store}>
-      <PersistGate loading={null} persistor={persistor}>
-        <App />
+      <PersistGate loading={<MainLoader />} persistor={persistor}>
+        <SettingsProvider>
+          <App />
+        </SettingsProvider>
       </PersistGate>
     </Provider>
   </StrictMode>

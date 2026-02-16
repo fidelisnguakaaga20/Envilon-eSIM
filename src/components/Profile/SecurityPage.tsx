@@ -11,16 +11,16 @@ export const SecurityPage = () => {
   return (
     <div className="mb-14 md:mb-10">
       <div className="max-w-3xl mx-auto space-y-6 py-10 px-5">
-        <SubTitle className="text-xl sm:text-2xl font-semibold text-black dark:text-white mb-6">
+        <SubTitle className="text-xl sm:text-2xl font-semibold text-[#033043] dark:text-white mb-6">
           Security settings
         </SubTitle>
 
         <div className="bg-transparent dark:bg-[#2D3748] border border-[#E4E4E7] dark:border-[#7EC7CE] py-6 px-4 rounded-sm shadow-md">
           <div className="flex items-center justify-between">
             <div className="flex-1 space-y-1.5">
-              <SubTitle className="text-black dark:text-white">Two-factor authentication</SubTitle>
+              <SubTitle className="text-[#033043] dark:text-white">Two-factor authentication</SubTitle>
 
-              <p className="text-sm text-black dark:text-white">Add an extra layer of security</p>
+              <p className="text-sm text-[#033043B2] dark:text-[#E8E2D9]">Add an extra layer of security</p>
 
               <div className="flex items-center gap-2 mt-1">
                 <Badge
@@ -32,7 +32,7 @@ export const SecurityPage = () => {
                 >
                   {twoFactorEnabled ? 'Enabled' : 'Disabled'}
                 </Badge>
-                <span className="text-black dark:text-white/70 font-light text-xs">
+                <span className="text-[#033043B2] dark:text-[#E8E2D9] font-light text-xs">
                   {twoFactorEnabled ? 'Extra security for your account' : 'Enable for better security'}
                 </span>
               </div>
@@ -47,11 +47,11 @@ export const SecurityPage = () => {
           </div>
 
           <div className="flex items-center justify-between mt-3">
-            <p className="text-sm text-black dark:text-white">
+            <p className="text-sm text-[#033043] dark:text-white">
               Last Login:
             </p>
 
-            <p className="text-sm text-black dark:text-white">
+            <p className="text-sm text-[#033043B2] dark:text-[#E8E2D9]">
               June 27, 2025, 14:42 UTC
             </p>
           </div>

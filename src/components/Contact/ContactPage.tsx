@@ -5,7 +5,6 @@ import Location from '../icon/Location'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import * as Yup from 'yup';
 import Time from '../icon/Time'
-import Business from '../icon/Business'
 import Mail from '../icon/Mail'
 import Call from '../icon/Call'
 
@@ -88,7 +87,7 @@ const ContactPage = () => {
   };
   return (
     <div className="py-14 md:py-22 bg-gradient-to-b from-[#E9E3D5] to-[#ffffff] dark:from-[#2D3748] dark:to-[#141B24]">
-      <Container className="px-4 lg:px-6">
+      <Container className="px-4 lg:px-6 py-0">
         <div className="flex flex-col items-center text-center gap-4 mb-10">
           <Title className="text-2xl md:text-4xl font-semibold text-[#033043] dark:text-white">
             Visit Our Office
@@ -115,16 +114,6 @@ const ContactPage = () => {
           </div>
 
           <div className="bg-white dark:bg-[#2D465380] border border-[#144E5A] dark:border-[#BFD2D9] rounded-xl py-5 px-3">
-            <div className="space-y-2 text-center mb-6">
-              <SubTitle className="text-xl font-semibold text-[#033043] dark:text-white">
-                Send us a Message
-              </SubTitle>
-
-              <SubText className="text-base text-[#033043B2] dark:text-[#E8E2D9] max-w-[1000px]">
-                Use the form below and we'll respond within 24 hours
-              </SubText>
-            </div>
-
             <Formik
               initialValues={initialValues}
               validationSchema={validationSchema}

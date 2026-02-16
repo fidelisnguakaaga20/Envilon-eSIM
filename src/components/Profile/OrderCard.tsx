@@ -65,7 +65,7 @@ export function OrderCard({
               {order.statusInfo?.label}
             </Badge>
           </div>
-          <p className="font-semibold text-black dark:text-white">{order.price}</p>
+          <p className="font-semibold text-[#033043] dark:text-white">{order.price}</p>
         </div>
       </div>
 
@@ -74,7 +74,7 @@ export function OrderCard({
           variant="outline"
           size="sm"
           onClick={() => onDownloadReceipt(order)}
-          className="text-[#033043CC] dark:text-[#E8E2D9] hover:text-[#033043] flex-1 sm:flex-none"
+          className="text-[#033043CC] dark:text-[#E8E2D9] hover:text-[#033043] flex-1 sm:flex-none cursor-pointer"
         >
           <Download className="w-4 h-4 mr-2" />
           Receipt
@@ -83,7 +83,7 @@ export function OrderCard({
           variant="outline"
           size="sm"
           onClick={() => onViewDetails(order)}
-          className="text-[#033043CC] dark:text-[#E8E2D9] hover:text-[#033043] flex-1 sm:flex-none"
+          className="text-[#033043CC] dark:text-[#E8E2D9] hover:text-[#033043] flex-1 sm:flex-none cursor-pointer"
         >
           View Details
         </Button>

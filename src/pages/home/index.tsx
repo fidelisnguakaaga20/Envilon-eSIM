@@ -11,7 +11,7 @@ import Download from '../../components/Home/Download'
 
 const Home = () => {
   return (
-    <div>
+    <div className="w-full overflow-hidden">
       <Hero />
       <KeyBenefits />
       <TravelingNext />

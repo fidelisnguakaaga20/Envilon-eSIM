@@ -23,11 +23,11 @@ const ForgotPage = () => {
         </div>
 
         <div>
-          <SubTitle className="text-black dark:text-white text-2xl font-semibold mb-2">
+          <SubTitle className="text-[#033043] dark:text-white text-2xl font-semibold mb-2">
             Forget Password
           </SubTitle>
 
-          <SubText className="text-black dark:text-white text-sm">
+          <SubText className="text-[#033043B2] dark:text-[#E8E2D9] text-sm">
             Please enter your Email to get OTP 
           </SubText>
         </div>

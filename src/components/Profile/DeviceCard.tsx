@@ -6,6 +6,7 @@ import { Button } from '../ui/button';
 import Phone from '../icon/Phone';
 import DotsVertical from '../icon/DotVertical';
 import { SubTitle } from '../ui/text';
+import { Laptop, Tablet } from 'lucide-react';
 
 interface DeviceCardProps {
   device: Device;
@@ -17,10 +18,10 @@ const getDeviceIcon = (type: string) => {
   switch (type.toLowerCase()) {
     case 'mobile':
       return Phone;
-    // case 'laptop':
-    //   return Laptop;
-    // case 'tablet':
-    //   return Tablet;
+    case 'laptop':
+      return Laptop;
+    case 'tablet':
+      return Tablet;
     default:
       return Phone;
   }
@@ -49,7 +50,7 @@ const DeviceCard = ({ device, onViewDetails, onRemoveDevice }: DeviceCardProps) 
                 {device.status}
               </Badge>
               {device.lastSeen && (
-                <span className="text-xs text-gray-500">Last seen: {device.lastSeen}</span>
+                <span className="text-xs text-[#033043B2] dark:text-[#E8E2D9]">Last seen: {device.lastSeen}</span>
               )}
             </div>
           </div>

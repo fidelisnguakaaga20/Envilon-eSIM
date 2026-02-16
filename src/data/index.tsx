@@ -1238,3 +1238,75 @@ export const features = [
     icon: Global,
   },
 ];
+
+// LANGUAGES CURRENCIES
+export type LanguageCode =
+  | "en"
+  | "da"
+  | "fr"
+  | "es"
+  | "de"
+  | "ar"
+  | "zh-CN"
+  | "zh-TW"
+  | "it"
+  | "ja"
+  | "sv"
+  | "no"
+  | "ru"
+  | "nl"
+  | "ko"
+  | "yo"
+  | "ha"
+;
+
+export type CurrencyCode =
+  | "EUR"
+  | "USD"
+  | "GBP"
+  | "JPY"
+  | "SAR"
+  | "AED"
+  | "SGD"
+  | "CNY"
+  | "NGN"
+;
+
+export const LANGUAGES: { code: LanguageCode; label: string }[] = [
+  { code: "en", label: "English" },
+  { code: "da", label: "Danish" },
+  { code: "fr", label: "French" },
+  { code: "es", label: "Spanish" },
+  { code: "de", label: "German" },
+  { code: "ar", label: "Arabic" },
+  { code: "zh-CN", label: "Simplified Chinese" },
+  { code: "zh-TW", label: "Traditional Chinese" },
+  { code: "it", label: "Italian" },
+  { code: "ja", label: "Japanese" },
+  { code: "sv", label: "Swedish" },
+  { code: "no", label: "Norwegian" },
+  { code: "ru", label: "Russian" },
+  { code: "nl", label: "Dutch" },
+  { code: "ko", label: "Korean" },
+  { code: "yo", label: "Yoruba" },
+  { code: "ha", label: "Hausa" },
+];
+
+export const CURRENCIES: {
+  code: CurrencyCode;
+  symbol: string;
+  label: string;
+  country: string;
+}[] = [
+  { code: "EUR", symbol: "€", label: "Euro", country: "Europe" },
+  { code: "USD", symbol: "$", label: "United States Dollar", country: "USA" },
+  { code: "GBP", symbol: "£", label: "British Pound", country: "United Kingdom" },
+  { code: "JPY", symbol: "¥", label: "Japanese Yen", country: "Japan" },
+  { code: "SAR", symbol: "﷼", label: "Saudi Riyal", country: "Saudi Arabia" },
+  { code: "AED", symbol: "د.إ", label: "UAE Dirham", country: "United Arab Emirates" },
+  { code: "SGD", symbol: "$", label: "Singapore Dollar", country: "Singapore" },
+  { code: "CNY", symbol: "¥", label: "Chinese Renminbi", country: "China" },
+  { code: "NGN", symbol: "₦", label: "Nigerian Naira", country: "Nigeria" },
+];
+
+export const RTL_LANGS = new Set<LanguageCode>(["ar"]);

@@ -5,7 +5,7 @@ import Phone from '../icon/Phone'
 
 const Hero = () => {
   return (
-    <Container className="pt-14 md:pt-22 pb-8 px-4 lg:px-6">
+    <Container className="pt-26 lg:pt-32 pb-8 px-4 lg:px-6">
       <div className="max-w-4xl mx-auto flex flex-col items-center gap-5">
         <div className="bg-[#F5EBE5] py-1.5 px-3 rounded-full flex flex-row items-center gap-3">
           <Phone className="w-5 h-5 text-[#EB9653]" />

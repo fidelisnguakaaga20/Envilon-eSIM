@@ -3,85 +3,80 @@ import type { Device, DeviceProfile } from "../types/Device";
 
 const DEVICES_KEY = "devices";
 
-/**
- * OPTIONAL: use these as seed data only if there is NOTHING in localStorage yet.
- * If you want new users to ALWAYS start from 0 devices, set this to [].
- */
-const mockDevices: Device[] = [
-  {
-    id: "1",
-    name: "iPhone 14",
-    type: "Mobile",
-    status: "Active",
-    lastSeen: "2 minutes ago",
-    model: "iPhone 14",
-    os: "iOS 17.0",
-  },
-  {
-    id: "2",
-    name: "Pixel 7 pro",
-    type: "Mobile",
-    status: "Inactive",
-    lastSeen: "1 hour ago",
-    model: "Pixel 7 Pro",
-    os: "Android 14",
-  },
-];
-
-const safeParse = <T,>(v: string | null): T | null => {
-  if (!v) return null;
+const safeParse = <T,>(value: string | null, fallback: T): T => {
+  if (!value) return fallback;
   try {
-    return JSON.parse(v) as T;
+    return JSON.parse(value) as T;
   } catch {
-    return null;
+    return fallback;
   }
 };
 
-const makeId = () => {
-  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
-    return crypto.randomUUID();
-  }
-  return `dev_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+const persist = (devices: Device[]) => {
+  localStorage.setItem(DEVICES_KEY, JSON.stringify(devices));
 };
 
 export function useDevices() {
+  // ✅ NEW USERS START EMPTY
   const [devices, setDevices] = useState<Device[]>(() => {
-    const saved = safeParse<Device[]>(localStorage.getItem(DEVICES_KEY));
-
-    // ✅ If localStorage already has devices, use them
-    if (Array.isArray(saved)) return saved;
-
-    // ✅ If you want new users to start at 0, return [] instead of mockDevices
-    // return [];
-    return mockDevices;
+    return safeParse<Device[]>(localStorage.getItem(DEVICES_KEY), []);
   });
 
-  const [loading] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  // ✅ Persist whenever devices change
+  // ✅ keep localStorage synced
   useEffect(() => {
-    localStorage.setItem(DEVICES_KEY, JSON.stringify(devices));
+    persist(devices);
   }, [devices]);
 
+  // ✅ Add device
   const addDevice = (device: Omit<Device, "id">) => {
     const newDevice: Device = {
       ...device,
-      id: makeId(),
+      id: crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2, 10),
     };
 
-    setDevices((prev) => [newDevice, ...prev]);
+    setDevices((prev) => {
+      // ✅ If you want "only one active device" rule:
+      // if the new device is Active, set others to Inactive
+      if (newDevice.status === "Active") {
+        const deactivated = prev.map((d) => ({ ...d, status: "Inactive" as const }));
+        return [...deactivated, newDevice];
+      }
+
+      return [...prev, newDevice];
+    });
   };
 
+  // ✅ Remove device
   const removeDevice = (deviceId: string) => {
-    setDevices((prev) => prev.filter((device) => device.id !== deviceId));
+    setDevices((prev) => prev.filter((d) => d.id !== deviceId));
   };
 
+  // ✅ Update device
   const updateDevice = (deviceId: string, updates: Partial<Device>) => {
-    setDevices((prev) =>
-      prev.map((device) =>
-        device.id === deviceId ? { ...device, ...updates } : device
-      )
-    );
+    setDevices((prev) => {
+      // ✅ If setting a device to Active, auto set others to Inactive
+      const isActivating = updates.status === "Active";
+
+      return prev.map((device) => {
+        if (isActivating && device.id !== deviceId) {
+          return { ...device, status: "Inactive" as const };
+        }
+
+        if (device.id === deviceId) {
+          return { ...device, ...updates };
+        }
+
+        return device;
+      });
+    });
+  };
+
+  // ✅ Optional helper: clear all devices (use on logout / new signup if you want)
+  const clearDevices = () => {
+    localStorage.removeItem(DEVICES_KEY);
+    setDevices([]);
   };
 
   return {
@@ -90,23 +85,26 @@ export function useDevices() {
     addDevice,
     removeDevice,
     updateDevice,
+    clearDevices, // optional
   };
 }
 
+/** ------------------------------
+ * Device profiles (unchanged)
+ * ------------------------------ */
+
 export function useDeviceProfiles() {
   const [profiles, setProfiles] = useState<DeviceProfile[]>([]);
-  const [loading] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const createProfile = (
-    profile: Omit<DeviceProfile, "id" | "createdAt" | "updatedAt">
-  ) => {
+  const createProfile = (profile: Omit<DeviceProfile, "id" | "createdAt" | "updatedAt">) => {
     const newProfile: DeviceProfile = {
       ...profile,
-      id: makeId(),
+      id: Math.random().toString(36).substr(2, 9),
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
-    setProfiles((prev) => [newProfile, ...prev]);
+    setProfiles((prev) => [...prev, newProfile]);
   };
 
   const updateProfile = (profileId: string, updates: Partial<DeviceProfile>) => {

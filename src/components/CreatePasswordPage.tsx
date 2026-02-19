@@ -12,11 +12,18 @@ const CreatePasswordPage = () => {
   const [showConfirm, setShowConfirm] = useState(false);
 
   const PasswordSchema = Yup.object({
-    password: Yup.string().min(8).required('Required'),
-    confirmPassword: Yup.string()
-      .oneOf([Yup.ref('password')], 'Passwords must match')
-      .required('Required'),
-  });
+  password: Yup.string() 
+    .min(8, 'Password must be at least 8 characters')   // at least 8 chars
+    .matches(/[A-Z]/, 'Password must contain at least one uppercase letter') // 1 uppercase
+    .matches(/[a-z]/, 'Password must contain at least one lowercase letter') // 1 lowercase
+    .matches(/\d/, 'Password must contain at least one number') // 1 number
+    .matches(/[@$!%*?&]/, 'Password must contain at least one special character (@$!%*?&)') // 1 special
+    .required('Required'),
+
+  confirmPassword: Yup.string()
+    .oneOf([Yup.ref('password')], 'Passwords must match') // must match password
+    .required('Required'),
+});
 
   return (
     <div className="flex items-center justify-center min-h-screen dark:bg-[#141B24] px-6">

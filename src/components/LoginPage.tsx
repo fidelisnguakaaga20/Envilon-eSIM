@@ -19,7 +19,13 @@ const LoginPage = () => {
 
   const LoginSchema = Yup.object({
     email: Yup.string().email().required('Required'),
-    password: Yup.string().min(8).required('Required'),
+    password: Yup.string()
+    .min(8, 'Password must be at least 8 characters')
+    .matches(/[A-Z]/, 'Password must contain at least one uppercase letter')
+    .matches(/[a-z]/, 'Password must contain at least one lowercase letter')
+    .matches(/\d/, 'Password must contain at least one number')
+    .matches(/[@$!%*?&]/, 'Password must contain at least one special character (@$!%*?&)')
+    .required('Required'),
   });
 
   return (

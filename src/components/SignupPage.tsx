@@ -19,7 +19,8 @@ const SignUpPage = () => {
     }, [navigate]);
 
   const SignupSchema = Yup.object({
-    name: Yup.string().required('Required'),
+    firstname: Yup.string().required('Required'),
+    lastname: Yup.string().required('Required'),
     email: Yup.string().email().required('Required'),
     password: Yup.string()
     .min(8, 'Password must be at least 8 characters')
@@ -52,7 +53,7 @@ const SignUpPage = () => {
         </div>
 
         <Formik
-          initialValues={{ name: '', email: '', password: '', terms: false }}
+          initialValues={{ firstname: '', lastname: '', email: '', password: '', terms: false }}
           validationSchema={SignupSchema}
           onSubmit={(values) => {
             console.log('Email submitted:', values.email);
@@ -70,16 +71,29 @@ const SignUpPage = () => {
           {() => (
             <Form className="space-y-4">
               <div>
-                <label htmlFor="name" className="block mb-1 text-sm text-[#033043] dark:text-white">Your Name</label>
+                <label htmlFor="firstname" className="block mb-1 text-sm text-[#033043] dark:text-white">First Name</label>
                 <Field
-                  name="name"
+                  name="firstname"
                   type="text"
-                  id="name"
+                  id="firstname"
                   autoComplete="off"
                   className="w-full px-4 py-2 border rounded-md bg-transparent dark:text-white dark:border-gray-700 focus:outline-none"
-                  placeholder="John Doe"
+                  placeholder="John"
                 />
-                <ErrorMessage name="name" component="div" className="text-xs text-red-500 mt-1" />
+                <ErrorMessage name="firstname" component="div" className="text-xs text-red-500 mt-1" />
+              </div>
+
+              <div>
+                <label htmlFor="lastname" className="block mb-1 text-sm text-[#033043] dark:text-white">Last Name</label>
+                <Field
+                  name="lastname"
+                  type="text"
+                  id="lastname"
+                  autoComplete="off"
+                  className="w-full px-4 py-2 border rounded-md bg-transparent dark:text-white dark:border-gray-700 focus:outline-none"
+                  placeholder="Doe"
+                />
+                <ErrorMessage name="lastname" component="div" className="text-xs text-red-500 mt-1" />
               </div>
 
               {/* Email */}

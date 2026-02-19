@@ -6,6 +6,12 @@ export interface Device {
   lastSeen?: string;
   model?: string;
   os?: string;
+
+  // optional extras
+  catalogId?: string;
+  brand?: string;
+  year?: number;
+  esimSupported?: boolean;
 }
 
 export interface DeviceProfile {

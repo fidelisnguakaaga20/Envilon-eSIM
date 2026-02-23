@@ -1,4 +1,10 @@
-import { createBrowserRouter, RouterProvider, Outlet, ScrollRestoration } from "react-router-dom";
+import {
+  createBrowserRouter,
+  RouterProvider,
+  Outlet,
+  ScrollRestoration,
+  Navigate,
+} from "react-router-dom";
 import BackgroundLayout from "./layouts/BackgroundLayout";
 import Home from "./pages/home";
 import SignUp from "./pages/signup";
@@ -29,6 +35,11 @@ import ScrollToTop from "./components/ScrollToTop";
 import Business from "./pages/business";
 import { Toaster } from "react-hot-toast";
 import Checkout from "./pages/destination/Checkout";
+
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import type { AppDispatch } from "./store";
+import { setUser } from "./redux/userSlice";
 
 const AppLayout = () => (
   <BackgroundLayout>
@@ -64,6 +75,32 @@ const PlainLayout = () => (
   </>
 );
 
+/* ---------------------------------------------
+   Auth helpers (logic-only)
+---------------------------------------------- */
+function parseJwt(token: string): any | null {
+  try {
+    const base64Url = token.split(".")[1];
+    if (!base64Url) return null;
+    const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+    const jsonPayload = decodeURIComponent(
+      atob(base64)
+        .split("")
+        .map((c) => `%${("00" + c.charCodeAt(0).toString(16)).slice(-2)}`)
+        .join("")
+    );
+    return JSON.parse(jsonPayload);
+  } catch {
+    return null;
+  }
+}
+
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+  const token = localStorage.getItem("token");
+  if (!token) return <Navigate to="/login" replace />;
+  return <>{children}</>;
+};
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -83,7 +120,7 @@ const router = createBrowserRouter([
       { path: "help-center", element: <HelpCenter /> },
       { path: "help-center/articles/:id", element: <ArticlePage /> },
       { path: "help-center/category/:categoryId", element: <ArticlePage /> },
-    ]
+    ],
   },
   {
     path: "/",
@@ -95,27 +132,56 @@ const router = createBrowserRouter([
       { path: "verify-otp", element: <VerifyOTP /> },
       { path: "create-password", element: <CreatePassword /> },
       { path: "success", element: <Success /> },
-      {path: "/checkout/:slug", element: <Checkout />},
+      { path: "/checkout/:slug", element: <Checkout /> },
 
-      // Profile routes with nested children
       {
         path: "profile/:userId",
-        element: <ProfileLayout />,
+        element: (
+          <ProtectedRoute>
+            <ProfileLayout />
+          </ProtectedRoute>
+        ),
         children: [
-          { index: true, element: <OverviewPage /> }, // default
+          { index: true, element: <OverviewPage /> },
           { path: "overview", element: <OverviewPage /> },
           { path: "order-history", element: <OrdersPage /> },
           { path: "devices", element: <DevicesPage /> },
           { path: "setting", element: <SettingsPage /> },
           { path: "security", element: <SecurityPage /> },
-          { path: "notification", element: <Notification /> }
-        ]
-      }
-    ]
-  }
+          { path: "notification", element: <Notification /> },
+        ],
+      },
+    ],
+  },
 ]);
 
 function App() {
+  const dispatch = useDispatch<AppDispatch>();
+
+  // Bootstrap user from JWT on refresh (no backend endpoint needed)
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
+    const payload = parseJwt(token);
+    if (!payload) return;
+
+    dispatch(
+      setUser({
+        id: payload.userId || null,
+        firstName: payload.first_name || "",
+        lastName: payload.last_name || "",
+        email: payload.email || "",
+        phoneNumber: "",
+        gender: "Male",
+        timezone: "",
+        language: "",
+        currency: "",
+        avatar: "",
+      })
+    );
+  }, [dispatch]);
+
   return <RouterProvider router={router} />;
 }
 

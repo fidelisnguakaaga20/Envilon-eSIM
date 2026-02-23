@@ -1,30 +1,41 @@
-import React, { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { logo2 } from '../assets'
-import { useTheme } from '../hooks/use-theme'
-import { IoSunny, IoMoon } from "react-icons/io5"
-import Avatar, { genConfig } from 'react-nice-avatar'
-import { SubText, SubTitle } from '../components/ui/text'
-import { useDispatch, useSelector } from 'react-redux';
-import type { RootState, AppDispatch } from '../store';
-import { fetchUserById } from '../redux/userSlice';
-import NotificationDropdown from '../components/NotificationDropdown'
-
+import React, { useCallback } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { logo2 } from "../assets";
+import { useTheme } from "../hooks/use-theme";
+import { IoSunny, IoMoon } from "react-icons/io5";
+import Avatar, { genConfig } from "react-nice-avatar";
+import { SubText, SubTitle } from "../components/ui/text";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState, AppDispatch } from "../store";
+import { clearUser } from "../redux/userSlice";
+import NotificationDropdown from "../components/NotificationDropdown";
+import { persistor } from "../store";
 
 const ProfileNavbar = () => {
   const { theme, setTheme } = useTheme();
-  const params = useParams<{ userId: string }>();
-  const userId = params?.userId;
-  const [notificationCount] = useState(4);
+  const navigate = useNavigate();
 
   const dispatch = useDispatch<AppDispatch>();
   const user = useSelector((state: RootState) => state.user);
 
-  useEffect(() => {
-    if (userId && !user.id) {
-      dispatch(fetchUserById(userId));
+  const handleLogout = useCallback(async () => {
+    // Clear redux
+    dispatch(clearUser());
+
+    // Clear storage keys
+    localStorage.removeItem("token");
+    localStorage.removeItem("userId");
+    localStorage.removeItem("persist:root");
+
+    // Purge persisted cache (prevents ghost users)
+    try {
+      await persistor.purge();
+    } catch {
+      // ignore
     }
-  }, [dispatch, userId, user.id]);
+
+    navigate("/login");
+  }, [dispatch, navigate]);
 
   return (
     <div className="w-full py-5 px-5 xl:px-0 bg-white dark:bg-white/60 z-[1000]">
@@ -32,18 +43,18 @@ const ProfileNavbar = () => {
         <div className="flex-1 flex gap-24 items-center">
           <Link to="/" className="text-xl font-bold flex flex-row items-center gap-2">
             <img src={logo2} alt="logo2" className="w-[30px] h-[30px]" />
-
             <p>Envilon</p>
           </Link>
         </div>
 
         <div className="relative flex-1 flex justify-end gap-5 md:gap-10">
-          {/* Theme notification */}
           <NotificationDropdown />
 
-          {/* Theme Toggle */}
-          <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} className="cursor-pointer">
-            {theme === 'dark' ? <IoSunny /> : <IoMoon />}
+          <button
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            className="cursor-pointer"
+          >
+            {theme === "dark" ? <IoSunny /> : <IoMoon />}
           </button>
 
           <div className="flex items-center gap-2">
@@ -56,22 +67,31 @@ const ProfileNavbar = () => {
             ) : (
               <Avatar
                 className="h-10 w-10"
-                {...genConfig(`${user.firstName || ''}${user.lastName || ''}`)}
+                {...genConfig(`${user.firstName || ""}${user.lastName || ""}`)}
               />
             )}
 
             <div className="hidden md:block">
-              <SubTitle className="font-semibold text-xl">{`${user.firstName} ${user.lastName}`.trim() || 'Guest'}</SubTitle>
+              <SubTitle className="font-semibold text-xl">
+                {`${user.firstName} ${user.lastName}`.trim() || "Guest"}
+              </SubTitle>
 
-              <SubText className="text-lg">{user.email || 'Guest'}</SubText>
+              <SubText className="text-lg">{user.email || "Guest"}</SubText>
             </div>
           </div>
+
+          {/* Logic-only: small logout button without redesign */}
+          <button
+            onClick={handleLogout}
+            className="text-sm font-semibold"
+            type="button"
+          >
+            Logout
+          </button>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ProfileNavbar
-
-
+export default ProfileNavbar;

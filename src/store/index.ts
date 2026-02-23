@@ -1,11 +1,13 @@
-import { configureStore, combineReducers } from '@reduxjs/toolkit';
-import { persistReducer, persistStore } from 'redux-persist';
-import storage from 'redux-persist/lib/storage';
-import userReducer from '../redux/userSlice';
+import { configureStore, combineReducers } from "@reduxjs/toolkit";
+import { persistReducer, persistStore } from "redux-persist";
+import storage from "redux-persist/lib/storage";
+import userReducer from "../redux/userSlice";
 
 const persistConfig = {
-  key: 'root',
+  key: "root",
   storage,
+  // IMPORTANT: do NOT persist user profile to avoid "ghost users"
+  blacklist: ["user"],
 };
 
 const rootReducer = combineReducers({
@@ -18,12 +20,11 @@ export const store = configureStore({
   reducer: persistedReducer,
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
-      serializableCheck: false, // needed for redux-persist
+      serializableCheck: false,
     }),
 });
 
 export const persistor = persistStore(store);
 
-// Infer types
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

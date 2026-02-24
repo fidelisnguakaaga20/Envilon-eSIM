@@ -24,14 +24,11 @@ const SignUpPage = () => {
     lastname: Yup.string().required("Required"),
     email: Yup.string().email().required("Required"),
     password: Yup.string()
-      .min(8, "Password must be at least 8 characters")
-      .matches(/[A-Z]/, "Password must contain at least one uppercase letter")
-      .matches(/[a-z]/, "Password must contain at least one lowercase letter")
-      .matches(/\d/, "Password must contain at least one number")
-      .matches(
-        /[@$!%*?&]/,
-        "Password must contain at least one special character (@$!%*?&)"
-      )
+      .min(8)
+      .matches(/[A-Z]/)
+      .matches(/[a-z]/)
+      .matches(/\d/)
+      .matches(/[@$!%*?&]/)
       .required("Required"),
     terms: Yup.boolean().oneOf([true], "You must accept the terms"),
   });
@@ -62,7 +59,7 @@ const SignUpPage = () => {
           validationSchema={SignupSchema}
           onSubmit={async (values) => {
             try {
-              const response = await api.post("/api/v1/user_auth/register", {
+              const response = await api.post("/user_auth/register", {
                 first_name: values.firstname,
                 last_name: values.lastname,
                 email: values.email,
@@ -73,14 +70,11 @@ const SignUpPage = () => {
 
               localStorage.setItem("token", data.token);
               localStorage.setItem("userId", data.data.id);
+              localStorage.setItem("user", JSON.stringify(data.data));
 
               navigate(`/profile/${data.data.id}`);
             } catch (error: any) {
-              const msg =
-                error?.response?.data?.message ||
-                error?.response?.data?.errors ||
-                "Signup failed";
-              alert(msg);
+              alert(error?.response?.data?.message || "Signup failed");
             }
           }}
         >
@@ -133,7 +127,6 @@ const SignUpPage = () => {
                 Sign Up
               </button>
 
-              {/* Added: login link (no redesign) */}
               <div className="text-center text-sm mt-4">
                 Already have an account?{" "}
                 <Link to="/login" className="text-[#7EC7CE]">

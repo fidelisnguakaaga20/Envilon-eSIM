@@ -1,0 +1,46 @@
+### REGISTER
+POST http://127.0.0.1:4700/api/v1/user_auth/register
+Content-Type: application/json
+
+{
+  "first_name": "Test",
+  "last_name": "User",
+  "email": "testuser3@mail.com",
+  "password": "Password@123"
+}
+
+### LOGIN
+POST http://127.0.0.1:4700/api/v1/user_auth/login
+Content-Type: application/json
+
+{
+  "email": "testuser3@mail.com",
+  "password": "Password@123"
+}
+
+### 1) FORGOT PASSWORD (request new OTP)
+POST http://127.0.0.1:4700/api/v1/user_forgot_password/forgot-password
+Content-Type: application/json
+
+{
+  "email": "testuser3@mail.com"
+}
+
+### 2) VERIFY OTP (paste the NEW otp from your email immediately)
+POST http://127.0.0.1:4700/api/v1/user_forgot_password/verify-otp
+Content-Type: application/json
+
+{
+  "email": "testuser3@mail.com",
+  "otp": "2106"
+}
+
+### 3) RESET PASSWORD
+POST http://127.0.0.1:4700/api/v1/user_forgot_password/reset-password
+Content-Type: application/json
+
+{
+  "email": "testuser3@mail.com",
+  "password": "NewPassword1@123"
+  
+}

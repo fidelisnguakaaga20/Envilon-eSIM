@@ -1,9 +1,11 @@
 import axios from "axios";
 
 const api = axios.create({
-  // Keep this BASE (no /api/v1 here) so requests can use full paths cleanly
-  baseURL: import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:4700",
+  baseURL: import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:4700/api/v1",
   withCredentials: true,
+  headers: {
+    "Content-Type": "application/json",
+  },
 });
 
 // Attach token automatically

@@ -3,13 +3,12 @@ import * as Yup from "yup";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { logo2 } from "../assets";
-import { SubText, SubTitle } from "./ui/text";
-import { FiEye, FiEyeOff } from "react-icons/fi";
+import { SubTitle } from "./ui/text";
 import api from "../lib/api";
 
 const CreatePasswordPage = () => {
   const navigate = useNavigate();
-  const [showPassword, setShowPassword] = useState(false);
+  const [showPassword] = useState(false);
 
   const PasswordSchema = Yup.object({
     password: Yup.string().min(8).required("Required"),
@@ -28,9 +27,7 @@ const CreatePasswordPage = () => {
           </Link>
         </div>
 
-        <SubTitle className="text-2xl font-semibold">
-          Create New Password
-        </SubTitle>
+        <SubTitle className="text-2xl font-semibold">Create New Password</SubTitle>
 
         <Formik
           initialValues={{ password: "", confirmPassword: "" }}
@@ -38,8 +35,13 @@ const CreatePasswordPage = () => {
           onSubmit={async (values) => {
             const email = localStorage.getItem("resetEmail");
 
+            if (!email) {
+              alert("Missing reset email. Please restart forgot password flow.");
+              return;
+            }
+
             try {
-              await api.post("/api/v1/forgot_password_auth/reset-password", {
+              await api.post("/user_forgot_password/reset-password", {
                 email,
                 password: values.password,
               });
@@ -58,16 +60,27 @@ const CreatePasswordPage = () => {
                 type={showPassword ? "text" : "password"}
                 className="w-full px-4 py-2 border rounded-md"
               />
-              <ErrorMessage name="password" component="div" className="text-xs text-red-500" />
+              <ErrorMessage
+                name="password"
+                component="div"
+                className="text-xs text-red-500"
+              />
 
               <Field
                 name="confirmPassword"
                 type={showPassword ? "text" : "password"}
                 className="w-full px-4 py-2 border rounded-md"
               />
-              <ErrorMessage name="confirmPassword" component="div" className="text-xs text-red-500" />
+              <ErrorMessage
+                name="confirmPassword"
+                component="div"
+                className="text-xs text-red-500"
+              />
 
-              <button type="submit" className="w-full bg-[#E27E36] text-white py-2 rounded-md">
+              <button
+                type="submit"
+                className="w-full bg-[#E27E36] text-white py-2 rounded-md"
+              >
                 Save Password
               </button>
             </Form>

@@ -79,15 +79,6 @@ const ProfileNavbar = () => {
               <SubText className="text-lg">{user.email || "Guest"}</SubText>
             </div>
           </div>
-
-          {/* Logic-only: small logout button without redesign */}
-          <button
-            onClick={handleLogout}
-            className="text-sm font-semibold"
-            type="button"
-          >
-            Logout
-          </button>
         </div>
       </div>
     </div>

@@ -1,29 +1,38 @@
-// ONLY logic changed, UI untouched
-
 import React, { useRef, useState } from "react";
 import { logo2 } from "../assets";
 import { Link, useNavigate } from "react-router-dom";
 import { SubText, SubTitle } from "./ui/text";
 import api from "../lib/api";
 
-const VerifyOtp = () => {
+const VerifyOTPPage = () => {
   const [otp, setOtp] = useState<string[]>(Array(4).fill(""));
   const inputsRef = useRef<(HTMLInputElement | null)[]>([]);
   const navigate = useNavigate();
 
   const handleChange = (index: number, value: string) => {
     if (!/^\d?$/.test(value)) return;
+
     const newOtp = [...otp];
     newOtp[index] = value;
     setOtp(newOtp);
+
+    // optional: auto-focus next input (logic-only, no UI change)
+    if (value && index < inputsRef.current.length - 1) {
+      inputsRef.current[index + 1]?.focus();
+    }
   };
 
   const handleSubmit = async () => {
     const finalOtp = otp.join("");
     const email = localStorage.getItem("resetEmail");
 
+    if (!email) {
+      alert("Missing reset email. Please restart forgot password flow.");
+      return;
+    }
+
     try {
-      await api.post("/api/v1/forgot_password_auth/verify-otp", {
+      await api.post("/user_forgot_password/verify-otp", {
         email,
         otp: finalOtp,
       });
@@ -78,4 +87,4 @@ const VerifyOtp = () => {
   );
 };
 
-export default VerifyOtp;
+export default VerifyOTPPage;

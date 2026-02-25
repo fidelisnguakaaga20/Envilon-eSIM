@@ -17,7 +17,10 @@ const ForgotPage = () => {
     <div className="flex items-center justify-center min-h-screen dark:bg-[#141B24] px-6">
       <div className="w-full max-w-md mx-auto bg-white dark:bg-[#2D3748] border border-[#F5EBE5] dark:border-[#B3A898] py-10 px-6 rounded-md space-y-6">
         <div className="flex flex-col items-center mb-5">
-          <Link to="/" className="text-xl dark:text-white font-bold flex flex-row items-center gap-2">
+          <Link
+            to="/"
+            className="text-xl dark:text-white font-bold flex flex-row items-center gap-2"
+          >
             <img src={logo2} alt="logo2" className="w-[50px] h-[50px]" />
             <p>Envilon</p>
           </Link>
@@ -37,7 +40,8 @@ const ForgotPage = () => {
           validationSchema={ForGotSchema}
           onSubmit={async (values) => {
             try {
-              await api.post("/api/v1/forgot_password_auth/forgot-password", {
+              // api baseURL already includes /api/v1
+              await api.post("/user_forgot_password/forgot-password", {
                 email: values.email,
               });
 
@@ -59,10 +63,17 @@ const ForgotPage = () => {
                   type="email"
                   className="w-full px-4 py-2 border rounded-md bg-transparent dark:text-white"
                 />
-                <ErrorMessage name="email" component="div" className="text-xs text-red-500 mt-1" />
+                <ErrorMessage
+                  name="email"
+                  component="div"
+                  className="text-xs text-red-500 mt-1"
+                />
               </div>
 
-              <button type="submit" className="w-full bg-[#E27E36] text-white py-2 rounded-md">
+              <button
+                type="submit"
+                className="w-full bg-[#E27E36] text-white py-2 rounded-md"
+              >
                 Send
               </button>
             </Form>

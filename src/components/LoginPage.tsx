@@ -32,7 +32,10 @@ const LoginPage = () => {
     <div className="flex items-center justify-center min-h-screen px-6">
       <div className="w-full max-w-md mx-auto bg-white py-10 px-6 rounded-md space-y-6">
         <div className="flex flex-col items-center mb-5">
-          <Link to="/" className="text-xl font-bold flex flex-row items-center gap-2">
+          <Link
+            to="/"
+            className="text-xl font-bold flex flex-row items-center gap-2"
+          >
             <img src={logo2} alt="logo2" className="w-[50px] h-[50px]" />
             <p>Envilon</p>
           </Link>
@@ -45,11 +48,13 @@ const LoginPage = () => {
           validationSchema={LoginSchema}
           onSubmit={async (values) => {
             try {
-              const response = await api.post("/api/v1/user_auth/login", values);
+              // IMPORTANT: api baseURL already includes /api/v1
+              const response = await api.post("/user_auth/login", values);
               const data = response.data;
 
               localStorage.setItem("token", data.token);
               localStorage.setItem("userId", data.data.id);
+              localStorage.setItem("user", JSON.stringify(data.data));
 
               dispatch(
                 setUser({
@@ -113,6 +118,13 @@ const LoginPage = () => {
                   component="div"
                   className="text-xs text-red-500"
                 />
+
+                {/* restore forgot password entry point (no redesign) */}
+                <div className="mt-2 text-right">
+                  <Link to="/forgot-password" className="text-sm text-[#7EC7CE]">
+                    Forgot password?
+                  </Link>
+                </div>
               </div>
 
               <button
